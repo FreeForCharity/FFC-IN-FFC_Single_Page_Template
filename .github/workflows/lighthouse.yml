@@ -8,9 +8,11 @@ on:
       - completed
     branches: ['main']
 
-  # Run on pull requests
+  # Run on pull requests. No `branches:` filter -- it matches the BASE ref, so
+  # it silently skipped PRs stacked on a feature branch. Full rationale in
+  # ci.yml's `on:` block; the `workflow_run` filter above is correct and stays.
+  # Refs FreeForCharity/FFC-Cloudflare-Automation#1325 and #1517.
   pull_request:
-    branches: ['main']
 
   # Allow manual trigger
   workflow_dispatch:

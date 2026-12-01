@@ -11,8 +11,13 @@ name: FFC Drift Check
 # See scripts/check-drift.mjs for the full ruleset.
 
 on:
+  # No `branches:` filter on `pull_request:` -- it matches the BASE ref, so it
+  # silently skipped PRs stacked on a feature branch, and an absent check reads
+  # exactly like a passing one. Full rationale in ci.yml's `on:` block.
+  # Refs FreeForCharity/FFC-Cloudflare-Automation#1325 and #1517.
+  #
+  # The `push:` filter below is correct and must stay.
   pull_request:
-    branches: ['main']
   push:
     branches: ['main']
   workflow_dispatch:
