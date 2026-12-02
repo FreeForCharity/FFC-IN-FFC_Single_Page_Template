@@ -66,6 +66,16 @@ const TestimonialSlider: React.FC = () => {
     )
   }
 
+  /**
+   * Stop any scroll goTo started where it is, so it cannot land later on a
+   * slide the visitor has moved away from (and be announced as their move).
+   */
+  const cancelScroll = () => {
+    const scroller = scrollerRef.current
+    scrollIdRef.current++
+    scroller?.scrollTo?.({ left: scroller.scrollLeft, behavior: 'instant' })
+  }
+
   /** Stop waiting for goTo's scroll and trust the scroll position again. */
   const settle = () => {
     targetRef.current = null
@@ -123,6 +133,9 @@ const TestimonialSlider: React.FC = () => {
     window.clearTimeout(settleTimerRef.current)
     // Already there: nothing will scroll, so there is nothing to wait for.
     if (Math.abs(Math.abs(scroller.scrollLeft) - slide.offsetLeft) < 2) {
+      // An earlier scroll may still be heading elsewhere (Next then Prev
+      // before the row moved): stop it here.
+      if (targetRef.current !== null) cancelScroll()
       targetRef.current = null
       return
     }
@@ -218,10 +231,17 @@ const TestimonialSlider: React.FC = () => {
               // A touch on the slides is the visitor taking over, and any press
               // or wheel on them overrides a scroll goTo started.
               onPointerDown={(event) => {
-                if (targetRef.current !== null) settle()
+                if (targetRef.current !== null) {
+                  cancelScroll()
+                  settle()
+                }
                 if (event.pointerType !== 'mouse') setPaused(true)
               }}
-              onWheel={() => targetRef.current !== null && settle()}
+              onWheel={() => {
+                if (targetRef.current === null) return
+                cancelScroll()
+                settle()
+              }}
               className="relative flex overflow-x-auto snap-x snap-mandatory overscroll-x-contain scrollbar-hide rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E16820]"
             >
               {testimonials.map((t, idx) => (

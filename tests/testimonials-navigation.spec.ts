@@ -345,3 +345,40 @@ test('a swipe to another slide is announced', async ({ page }) => {
   await expectShown(page, 1)
   await expect(region.locator('[aria-live="polite"]')).toHaveText(`Testimonial 2 of ${count}`)
 })
+
+test('Next then Prev at once stays on the first slide', async ({ page }) => {
+  test.skip(!navigable, 'Fewer than two testimonials on this site')
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await page.goto('/')
+  const { region } = carousel(page)
+  await expect(async () => {
+    await region.getByRole('button', { name: /testimonials$/ }).click()
+    await expect(region.getByRole('button', { name: 'Play testimonials' })).toBeVisible({
+      timeout: 1000,
+    })
+  }).toPass({ timeout: 15_000 })
+
+  // Press Prev after React has handled Next but before Next's smooth scroll
+  // has moved the row (a microtask, not a frame, later).
+  const before = await region
+    .getByRole('button', { name: 'Next testimonial' })
+    .evaluate(async (next: HTMLButtonElement) => {
+      const row = document.querySelector('[aria-label="Testimonial slides"]') as HTMLElement
+      next.click()
+      for (let i = 0; i < 5; i++) await Promise.resolve()
+      const state = {
+        left: row.scrollLeft,
+        active: document
+          .querySelector('[aria-label="Go to testimonial 2"]')
+          ?.getAttribute('aria-current'),
+      }
+      ;(document.querySelector('[aria-label="Previous testimonial"]') as HTMLButtonElement).click()
+      return state
+    })
+  // The scenario held: Next was registered and the row had not moved yet.
+  expect(before).toEqual({ left: 0, active: 'true' })
+  // Give an uncancelled scroll time to land on slide 2.
+  await page.waitForTimeout(1500)
+  await expectShown(page, 0)
+  await expect(region.locator('[aria-live="polite"]')).not.toHaveText(/Testimonial 2 of/)
+})

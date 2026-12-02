@@ -84,4 +84,12 @@ test.describe('Header scroll behaviour', () => {
       /text-blue-600/
     )
   })
+
+  test('marks no menu link current on a policy page', async ({ page }) => {
+    await page.goto('/privacy-policy/')
+    const nav = page.getByRole('navigation', { name: 'Primary navigation' })
+    await expect(nav.getByRole('link', { name: 'Home', exact: true })).toBeVisible()
+    await expect(nav.locator('[aria-current]')).toHaveCount(0)
+    await expect(nav.locator('a.text-blue-600')).toHaveCount(0)
+  })
 })

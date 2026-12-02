@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import Image from 'next/image'
 import { FiMenu } from 'react-icons/fi'
 import { LiaSearchSolid } from 'react-icons/lia'
@@ -48,6 +49,7 @@ const Header: React.FC = () => {
   const [isSearchOpen, setIsSearchOpen] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const activeSection = useScrollSpy(SCROLL_SPY_SECTIONS, SCROLL_OFFSET, 'hero')
+  const pathname = usePathname()
 
   // Drop nav entries whose section self-hides so we never link to a missing
   // #anchor (Programs / FAQ / Team -> src/lib/section-visibility.ts; Team shows while at
@@ -68,6 +70,9 @@ const Header: React.FC = () => {
   }
 
   const isActive = (path: string) => {
+    // The menu links are sections of the home page, so on a policy page none
+    // of them is where the visitor is.
+    if (pathname !== '/') return false
     const sectionId = path.replace('/#', '')
     if (sectionId === 'hero') return activeSection === ''
     return activeSection === sectionId
