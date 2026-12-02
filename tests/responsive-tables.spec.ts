@@ -38,9 +38,12 @@ test('a cookie table too wide for a phone can be scrolled with the keyboard', as
 })
 
 test('a table that fits on a wide screen adds no landmark or tab stop', async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 800 })
   await page.goto('/cookie-policy/', { waitUntil: 'domcontentloaded' })
-  const wrapper = page.locator('table').first().locator('..')
+  // Wait until hydration has measured the tables (one overflows at 320px), so
+  // the wide-screen check below reads a measurement, not the server default.
+  await expect(page.locator('[data-overflowing="true"]').first()).toBeAttached()
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await expect(page.locator('[data-overflowing="true"]')).toHaveCount(0)
   await expect(page.getByRole('region', { name: 'Essential cookies' })).toHaveCount(0)
-  await expect(wrapper).not.toHaveAttribute('tabindex')
+  await expect(page.locator('table').first().locator('..')).not.toHaveAttribute('tabindex')
 })
