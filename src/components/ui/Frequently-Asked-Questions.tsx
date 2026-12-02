@@ -19,7 +19,9 @@ const FrequentlyAskedQuestions: React.FC<AccordionItemProps> = ({ title, childre
     <details className="faq-details group mb-5 border-b-[2px] border-[#B7B7B7] lato-font">
       <summary className="w-full px-4 py-3 flex items-center justify-between text-left cursor-pointer list-none [&::-webkit-details-marker]:hidden">
         {/* Text takes remaining space */}
-        <span className="font-[400] text-[20px] md:text-[32px] flex-1 pr-3 lato-font">{title}</span>
+        <span className="font-[400] text-[1.25rem] md:text-[2rem] flex-1 pr-3 lato-font">
+          {title}
+        </span>
 
         {/* Decorative icon; the open state is announced from <details> itself */}
         <span className="flex-shrink-0 w-8 h-8 flex items-center justify-center" aria-hidden="true">
@@ -40,7 +42,7 @@ const FrequentlyAskedQuestions: React.FC<AccordionItemProps> = ({ title, childre
         </span>
       </summary>
 
-      <div className="px-4 pb-4 pt-2 text-[#555555] text-[20px] md:text-[25px] font-[400] lato-font">
+      <div className="px-4 pb-4 pt-2 text-[#555555] text-[1.25rem] md:text-[1.5625rem] font-[400] lato-font">
         {children}
       </div>
     </details>

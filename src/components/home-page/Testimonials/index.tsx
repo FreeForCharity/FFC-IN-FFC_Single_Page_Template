@@ -138,7 +138,9 @@ const TestimonialSlider: React.FC = () => {
   return (
     <section id="testimonials" className="py-16 pb-25 bg-[#FCFCFC]">
       <div className="container mx-auto px-4 max-w-[1150px] text-center">
-        <h2 className="font-bold text-[#E16820] text-[40px] leading-[44px] mb-7">Testimonials</h2>
+        <h2 className="font-bold text-[#E16820] text-[2.5rem] leading-[2.75rem] mb-7">
+          Testimonials
+        </h2>
 
         <div
           role="region"
@@ -216,15 +218,15 @@ const TestimonialSlider: React.FC = () => {
                       <Image src={QuoteLeft} alt="Opening quote" width={36} height={36} />
                     </div>
 
-                    <h3 className="text-[22px] font-bold mb-[10px] text-[#333] leading-6 italic aria-font">
+                    <h3 className="text-[1.375rem] font-bold mb-[10px] text-[#333] leading-6 italic aria-font">
                       {t.heading}
                     </h3>
-                    <p className="text-[17px] font-medium text-black italic px-0 sm:px-4 md:px-8 aria-font">
+                    <p className="text-[1.0625rem] font-medium text-black italic px-0 sm:px-4 md:px-8 aria-font">
                       {t.text}
                     </p>
 
                     {t.name && (
-                      <p className="text-[14px] font-medium my-2 text-[#666666] aria-font">
+                      <p className="text-[0.875rem] font-medium my-2 text-[#666666] aria-font">
                         {t.name}
                       </p>
                     )}
@@ -232,12 +234,12 @@ const TestimonialSlider: React.FC = () => {
                     {t.location &&
                       (t.locationUrl ? (
                         <a href={t.locationUrl}>
-                          <p className="text-[14px] font-medium text-[#227AB5] aria-font">
+                          <p className="text-[0.875rem] font-medium text-[#227AB5] aria-font">
                             {t.location}
                           </p>
                         </a>
                       ) : (
-                        <p className="text-[14px] font-medium text-[#227AB5] aria-font">
+                        <p className="text-[0.875rem] font-medium text-[#227AB5] aria-font">
                           {t.location}
                         </p>
                       ))}

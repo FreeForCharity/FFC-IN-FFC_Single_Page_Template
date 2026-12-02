@@ -10,10 +10,10 @@ const index = () => {
   return (
     <div id="volunteer" className="bg-[#2A6682] py-[40px]">
       <div className="w-[90%] mx-auto lg:px-[20px]">
-        <h2 className="mt-[2px] mb-[42px] pb-[10px] text-[30px] md:text-[48px] font-[400] leading-[46px] text-center text-white faustina-font">
+        <h2 className="mt-[2px] mb-[42px] pb-[10px] text-[1.875rem] md:text-[3rem] font-[400] leading-[2.875rem] text-center text-white faustina-font">
           Volunteer with Us
         </h2>
-        <p className="mb-[13px] w-[85%] mx-auto font-[500] text-[20px] leading-[30px] text-center text-white lato-font">
+        <p className="mb-[13px] w-[85%] mx-auto font-[500] text-[1.25rem] leading-[1.875rem] text-center text-white lato-font">
           Your time and skills can create a lasting impact. Whether youre assisting with outreach,
           providing technical expertise, or supporting our programs, your contributions are
           invaluable to our mission.
@@ -26,7 +26,7 @@ const index = () => {
             {...(/^https:/i.test(href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
             className="w-[216px] h-[62px] top-[261px] left-[611px] rounded-[27px] 
              flex items-center justify-center px-[32px] py-[18px] gap-[10px] 
-             text-[#113563] mx-auto mt-[30px] bg-white text-[20px] font-[400] font-sans text-center lato-font"
+             text-[#113563] mx-auto mt-[30px] bg-white text-[1.25rem] font-[400] font-sans text-center lato-font"
           >
             Volunteer
           </a>
@@ -34,7 +34,7 @@ const index = () => {
         {/* The charity's volunteer page is still to come: say so, as plain
             text, next to the email fallback (see PendingField). */}
         {isPending('volunteerUrl') && (
-          <PendingNote className="mt-[16px] text-center text-[18px] text-white lato-font" />
+          <PendingNote className="mt-[16px] text-center text-[1.125rem] text-white lato-font" />
         )}
 
         <Image

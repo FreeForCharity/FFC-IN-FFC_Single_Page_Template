@@ -90,6 +90,11 @@ export default function RootLayout({
         />
         <meta name="referrer" content="strict-origin-when-cross-origin" />
         <meta name="color-scheme" content="light" />
+        {/* Follow the visitor's OS text-size setting (Modern Web Guidance:
+            accessibility/respect-os-text-scale). This works because font
+            sizes and line heights are in rem: keep them in rem, and never
+            set a font-size on html or :root. */}
+        <meta name="text-scale" content="scale" />
         <meta name="theme-color" content={siteConfig.themeColor} />
 
         {/* Preconnect to external domains that load on first paint */}

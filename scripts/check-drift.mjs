@@ -32,6 +32,11 @@
  *     leftover src/app/free-for-charity-donation-policy/ page, or any link to
  *     /free-for-charity-donation-policy, is reported as a WARNING so a site
  *     made before the change is told to remove it without its CI going red.
+ * 10. Pixel font sizes or line heights in Tailwind classes (`text-[14px]`,
+ *     `leading-[24px]`). The layout opts into the visitor's OS text size
+ *     with <meta name="text-scale">, which only scales rem/em sizes, so a px
+ *     size stays small for someone who asked for bigger text. Reported as a
+ *     WARNING so a child site made before the change is not turned red.
  *
  * Run: `node scripts/check-drift.mjs` or `pnpm run check:drift`.
  * Always resolves paths relative to the repo root, so it works regardless
@@ -940,6 +945,56 @@ async function checkNoGoogleFonts() {
   }
 }
 
+// text-[14px] / md:leading-[24px] / text-[14.5px]. Not text-[#fff] or
+// text-[length:var(--x)], which are not pixel sizes.
+const PX_TEXT_SIZE = /\b(text|leading)-\[(\d+(?:\.\d+)?)px\]/g
+
+/**
+ * Pure detector, exported for tests: every Tailwind font-size or line-height
+ * class written in px, with the rem value to use instead (px / 16).
+ *
+ * @param {{path: string, body: string}[]} files repo-relative paths
+ * @returns {{path: string, line: number, cls: string, fix: string}[]}
+ */
+export function pxTextSizeFindings(files) {
+  const findings = []
+  for (const { path, body } of files) {
+    const rel = path.split(sep).join('/').split('\\').join('/')
+    const spans = commentSpans(body, false)
+    PX_TEXT_SIZE.lastIndex = 0
+    let m
+    while ((m = PX_TEXT_SIZE.exec(body))) {
+      if (inSpans(spans, m.index)) continue
+      const rem = +(Number(m[2]) / 16).toFixed(4)
+      findings.push({
+        path: rel,
+        line: lineAt(body, m.index),
+        cls: m[0],
+        fix: `${m[1]}-[${rem}rem]`,
+      })
+    }
+  }
+  return findings
+}
+
+async function checkPxTextSizes() {
+  const paths = await walk(SRC_DIR, (n) => /\.(tsx?|jsx?)$/.test(n))
+  const files = []
+  for (const full of paths) {
+    try {
+      files.push({ path: relative(ROOT, full), body: await readFile(full, 'utf8') })
+    } catch {
+      continue
+    }
+  }
+  for (const f of pxTextSizeFindings(files)) {
+    warnings.push(
+      `${f.path}:${f.line} sizes text in px (${f.cls}). Use ${f.fix} so the text follows ` +
+        `the visitor's OS text-size setting (<meta name="text-scale"> only scales rem/em).`
+    )
+  }
+}
+
 async function main() {
   await checkSiteConfigExists()
   await checkSiteConfigUrl()
@@ -953,6 +1008,7 @@ async function main() {
   await checkSecurityTxtSync()
   await checkPagesConfigDiscard()
   await checkNoGoogleFonts()
+  await checkPxTextSizes()
 
   if (warnings.length) {
     console.warn('\n⚠️  Drift warnings:')

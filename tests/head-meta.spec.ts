@@ -36,6 +36,8 @@ test.describe('head metadata and security claims', () => {
       'strict-origin-when-cross-origin'
     )
     await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute('content', 'light')
+    // Follows the visitor's OS text size (rem-based sizes scale with it).
+    await expect(page.locator('meta[name="text-scale"]')).toHaveAttribute('content', 'scale')
     // theme-color may be present multiple times (e.g., Next.js auto-adds a
     // matching pair from the manifest); check at least one is emitted.
     const themeColors = await page.locator('meta[name="theme-color"]').count()

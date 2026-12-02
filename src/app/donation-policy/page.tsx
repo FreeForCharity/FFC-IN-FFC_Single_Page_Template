@@ -27,7 +27,7 @@ export const metadata: Metadata = pageMetadata({
   canonical: CANONICAL_PATH,
 })
 
-const h2 = 'font-[var(--font-faustina)] text-[32px] leading-[40px] mt-8 mb-4'
+const h2 = 'font-[var(--font-faustina)] text-[2rem] leading-[2.5rem] mt-8 mb-4'
 
 /**
  * The site's ONE donation policy, always about the site's own organization.
@@ -56,11 +56,11 @@ export default function DonationPolicy() {
     <div className="ffc-container py-16">
       <BreadcrumbSchema name={PAGE_NAME} path={CANONICAL_PATH} />
       <div className="max-w-4xl mx-auto">
-        <h1 className="font-[var(--font-faustina)] text-[48px] leading-[60px] mb-8">
+        <h1 className="font-[var(--font-faustina)] text-[3rem] leading-[3.75rem] mb-8">
           {name} Donation Policy
         </h1>
 
-        <div className="prose max-w-none font-[var(--font-lato)] text-[18px] leading-[28px]">
+        <div className="prose max-w-none font-[var(--font-lato)] text-[1.125rem] leading-[1.75rem]">
           <p>
             <strong>Effective Date:</strong> {EFFECTIVE_DATE}
           </p>

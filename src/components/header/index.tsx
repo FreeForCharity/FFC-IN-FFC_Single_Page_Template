@@ -125,7 +125,7 @@ const Header: React.FC = () => {
                           <Link
                             href={item.path}
                             onClick={handleLinkClick}
-                            className={`flex items-center px-3 py-2 text-[14px] transition-colors duration-200 ${
+                            className={`flex items-center px-3 py-2 text-[0.875rem] transition-colors duration-200 ${
                               isActive(item.path)
                                 ? 'text-blue-600'
                                 : 'text-gray-600 hover:text-gray-500'
