@@ -411,3 +411,31 @@ test('a click on the slides during a rotation does not announce the rotation', a
   await expectShown(page, 1)
   await expect(region.locator('[aria-live="polite"]')).toHaveText('')
 })
+
+test('a page scroll over the slides during a rotation does not announce it', async ({ page }) => {
+  test.skip(!rotatable, 'Fewer than three testimonials on this site')
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await page.goto('/')
+  await page.mouse.move(0, 0) // keep the pointer off the carousel
+  const { region } = carousel(page)
+  // Wait for the first rotation to start, then send an ordinary vertical
+  // wheel over the row while its smooth scroll is still under way.
+  const moved = await page.evaluate(
+    () =>
+      new Promise<boolean>((resolve) => {
+        const dot2 = document.querySelector('[aria-label="Go to testimonial 2"]') as HTMLElement
+        const row = document.querySelector('[aria-label="Testimonial slides"]') as HTMLElement
+        const observer = new MutationObserver(() => {
+          if (dot2.getAttribute('aria-current') !== 'true') return
+          observer.disconnect()
+          row.dispatchEvent(new WheelEvent('wheel', { deltaY: 120, bubbles: true }))
+          resolve(row.scrollLeft < row.clientWidth - 2)
+        })
+        observer.observe(dot2, { attributes: true })
+      })
+  )
+  // The wheel landed before the rotation's scroll finished.
+  expect(moved).toBe(true)
+  await expectShown(page, 1)
+  await expect(region.locator('[aria-live="polite"]')).toHaveText('')
+})
