@@ -337,11 +337,10 @@ test('a swipe to another slide is announced', async ({ page }) => {
   }).toPass({ timeout: 15_000 })
   await expect(region.locator('[aria-live="polite"]')).toHaveText('')
 
-  // Move the row the way a swipe or trackpad does: no arrow or dot involved.
-  await page.evaluate(() => {
-    const row = document.querySelector('[aria-label="Testimonial slides"]') as HTMLElement
-    row.scrollTo({ left: row.clientWidth, behavior: 'instant' })
-  })
+  // Move the row with the keyboard, as a swipe or trackpad would: no arrow
+  // button or dot involved.
+  await region.getByRole('group', { name: 'Testimonial slides' }).focus()
+  await page.keyboard.press('ArrowRight')
   await expectShown(page, 1)
   await expect(region.locator('[aria-live="polite"]')).toHaveText(`Testimonial 2 of ${count}`)
 })
@@ -381,4 +380,34 @@ test('Next then Prev at once stays on the first slide', async ({ page }) => {
   await page.waitForTimeout(1500)
   await expectShown(page, 0)
   await expect(region.locator('[aria-live="polite"]')).not.toHaveText(/Testimonial 2 of/)
+})
+
+test('a click on the slides during a rotation does not announce the rotation', async ({ page }) => {
+  test.skip(!rotatable, 'Fewer than three testimonials on this site')
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await page.goto('/')
+  await page.mouse.move(0, 0) // keep the pointer off the carousel
+  const { region } = carousel(page)
+  // Wait for the first rotation to start, then press on the slides at once,
+  // while its smooth scroll is still under way.
+  const moved = await page.evaluate(
+    () =>
+      new Promise<boolean>((resolve) => {
+        const dot2 = document.querySelector('[aria-label="Go to testimonial 2"]') as HTMLElement
+        const row = document.querySelector('[aria-label="Testimonial slides"]') as HTMLElement
+        const observer = new MutationObserver(() => {
+          if (dot2.getAttribute('aria-current') !== 'true') return
+          observer.disconnect()
+          row.dispatchEvent(
+            new PointerEvent('pointerdown', { pointerType: 'mouse', bubbles: true })
+          )
+          resolve(row.scrollLeft < row.clientWidth - 2)
+        })
+        observer.observe(dot2, { attributes: true })
+      })
+  )
+  // The press landed before the rotation's scroll finished.
+  expect(moved).toBe(true)
+  await expectShown(page, 1)
+  await expect(region.locator('[aria-live="polite"]')).toHaveText('')
 })
