@@ -691,6 +691,9 @@ export default function CookieConsent() {
                     onChange={(e) =>
                       setPreferences({ ...preferences, analytics: e.target.checked })
                     }
+                    // Announced as an on/off switch, matching how it looks
+                    // (Modern Web Guidance: forms/switch).
+                    role="switch"
                     className="sr-only peer"
                     aria-label="Enable analytics cookies"
                   />
@@ -716,6 +719,9 @@ export default function CookieConsent() {
                     onChange={(e) =>
                       setPreferences({ ...preferences, marketing: e.target.checked })
                     }
+                    // Announced as an on/off switch, matching how it looks
+                    // (Modern Web Guidance: forms/switch).
+                    role="switch"
                     className="sr-only peer"
                     aria-label="Enable marketing cookies"
                   />
