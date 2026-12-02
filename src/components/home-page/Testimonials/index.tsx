@@ -45,7 +45,12 @@ const TestimonialSlider: React.FC = () => {
   const [announcement, setAnnouncement] = useState('')
   // The slide a programmatic scroll is heading to, while it is under way.
   const targetRef = useRef<number | null>(null)
+  // Counts goTo calls, so a scroll that was overtaken by a newer one does not
+  // settle the carousel when it finishes.
+  const scrollIdRef = useRef(0)
   const settleTimerRef = useRef<number | undefined>(undefined)
+  // The slide last shown, to tell a swipe to a new slide from a re-read.
+  const shownRef = useRef(0)
   const reducedMotion = useReducedMotion()
   const rotating = count > 1 && !paused && !hovered && !reducedMotion
 
@@ -72,6 +77,10 @@ const TestimonialSlider: React.FC = () => {
   useEffect(() => () => window.clearTimeout(settleTimerRef.current), [])
 
   useEffect(() => {
+    shownRef.current = activeIndex
+  }, [activeIndex])
+
+  useEffect(() => {
     const scroller = scrollerRef.current
     if (!scroller || typeof IntersectionObserver === 'undefined') return
     // The observer only says "a slide crossed the line"; the slide in view is
@@ -91,6 +100,10 @@ const TestimonialSlider: React.FC = () => {
           settle()
           return
         }
+        // No goTo scroll is under way, so the visitor moved the slides
+        // themselves (swipe, trackpad or keyboard): announce it, as the
+        // arrows and dots do.
+        if (index !== shownRef.current) setAnnouncement(`Testimonial ${index + 1} of ${count}`)
         setActiveIndex(index)
       },
       { root: scroller, threshold: 0.6 }
@@ -114,14 +127,28 @@ const TestimonialSlider: React.FC = () => {
       return
     }
     targetRef.current = index
-    // If the scroll never arrives (interrupted, say), read where it stopped.
-    settleTimerRef.current = window.setTimeout(settle, 1500)
+    const scrollId = ++scrollIdRef.current
+    // When the scroll ends, read where it stopped: on the slide, or wherever
+    // an interruption left it. A scroll overtaken by a newer goTo is ignored.
+    const done = () => {
+      if (scrollId === scrollIdRef.current && targetRef.current !== null) settle()
+    }
     // Scroll only the row of slides: scrollIntoView would also move the page
     // whenever the carousel is partly off screen, even during rotation.
-    scroller.scrollTo?.({
+    const result: unknown = scroller.scrollTo?.({
       left: slide.offsetLeft,
       behavior: reducedMotion ? 'instant' : 'smooth',
     })
+    // Browsers with scroll promises say exactly when the scroll is over
+    // (Modern Web Guidance: ui-behaviors/scroll-completion-effects), rather
+    // than the carousel guessing how long it takes.
+    if (result instanceof Promise) {
+      result.then(done, done)
+      return
+    }
+    // Older browsers: wait for scrollend, with a timer in case it never fires.
+    scroller.addEventListener('scrollend', done, { once: true })
+    settleTimerRef.current = window.setTimeout(done, 1500)
   }
 
   // Rotation: one timer per slide, so a manual move restarts the countdown.

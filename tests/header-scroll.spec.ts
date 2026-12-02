@@ -50,9 +50,15 @@ test.describe('Header scroll behaviour', () => {
     }).toPass({ timeout: 15_000 })
     await expect(home).not.toHaveClass(/text-blue-600/)
 
+    // Screen readers are told too, not only shown a colour.
+    await expect(mission).toHaveAttribute('aria-current', 'true')
+    await expect(home).not.toHaveAttribute('aria-current')
+
     await scrollToSection('volunteer')
     await expect(volunteer).toHaveClass(/text-blue-600/)
     await expect(mission).not.toHaveClass(/text-blue-600/)
+    await expect(volunteer).toHaveAttribute('aria-current', 'true')
+    await expect(mission).not.toHaveAttribute('aria-current')
 
     await page.evaluate(() => window.scrollTo(0, 0))
     await expect(home).toHaveClass(/text-blue-600/)

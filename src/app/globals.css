@@ -14,9 +14,15 @@
   --ffc-radius-xl: 20px;
 }
 
-html,
-body {
-  scroll-behavior: smooth !important;
+/* Smooth in-page scrolling only for visitors who have not asked for reduced
+   motion. Kept out of the reduced-motion block below on purpose: an `html`
+   rule outranks that block's `*` selector, so a smooth rule here would win
+   over it even under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html,
+  body {
+    scroll-behavior: smooth !important;
+  }
 }
 
 @theme inline {

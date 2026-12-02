@@ -80,4 +80,22 @@ test.describe('prefers-reduced-motion', () => {
       expect(v).toMatch(/^\d+$/)
     }
   })
+
+  test('in-page links jump instead of smooth-scrolling', async ({ page }) => {
+    await page.goto('/')
+    const behavior = await page.evaluate(() => [
+      getComputedStyle(document.documentElement).scrollBehavior,
+      getComputedStyle(document.body).scrollBehavior,
+    ])
+    expect(behavior).toEqual(['auto', 'auto'])
+  })
+})
+
+test('without a reduced-motion preference, in-page links scroll smoothly', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('/')
+  const behavior = await page.evaluate(
+    () => getComputedStyle(document.documentElement).scrollBehavior
+  )
+  expect(behavior).toBe('smooth')
 })

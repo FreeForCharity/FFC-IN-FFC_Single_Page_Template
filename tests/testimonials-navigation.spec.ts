@@ -323,3 +323,25 @@ test('an interrupted jump leaves the dots on the slide where it stopped', async 
     'true'
   )
 })
+
+test('a swipe to another slide is announced', async ({ page }) => {
+  test.skip(!navigable, 'Fewer than two testimonials on this site')
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await page.goto('/')
+  const { region } = carousel(page)
+  await expect(async () => {
+    await region.getByRole('button', { name: /testimonials$/ }).click()
+    await expect(region.getByRole('button', { name: 'Play testimonials' })).toBeVisible({
+      timeout: 1000,
+    })
+  }).toPass({ timeout: 15_000 })
+  await expect(region.locator('[aria-live="polite"]')).toHaveText('')
+
+  // Move the row the way a swipe or trackpad does: no arrow or dot involved.
+  await page.evaluate(() => {
+    const row = document.querySelector('[aria-label="Testimonial slides"]') as HTMLElement
+    row.scrollTo({ left: row.clientWidth, behavior: 'instant' })
+  })
+  await expectShown(page, 1)
+  await expect(region.locator('[aria-live="polite"]')).toHaveText(`Testimonial 2 of ${count}`)
+})

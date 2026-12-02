@@ -123,6 +123,10 @@ const Header: React.FC = () => {
                       {menuItems.map((item, index) => (
                         <li key={index} className="relative py-6">
                           <Link
+                            // Screen readers hear which section is in view;
+                            // the colour alone is not announced (Modern Web
+                            // Guidance: ui-components/scrollspy).
+                            aria-current={isActive(item.path) ? 'true' : undefined}
                             href={item.path}
                             onClick={handleLinkClick}
                             className={`flex items-center px-3 py-2 text-[14px] transition-colors duration-200 ${
@@ -203,6 +207,7 @@ const Header: React.FC = () => {
                 {menuItems.map((item, index) => (
                   <li key={index}>
                     <Link
+                      aria-current={isActive(item.path) ? 'true' : undefined}
                       href={item.path}
                       onClick={handleLinkClick}
                       className={`block px-4 py-2 rounded-lg text-sm font-[600] ${
