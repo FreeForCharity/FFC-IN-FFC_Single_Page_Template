@@ -244,7 +244,10 @@ const TestimonialSlider: React.FC = () => {
                   visitorScrollRef.current = true
                 }
               }}
-              onWheel={() => {
+              // Only a sideways wheel or trackpad swipe moves the row; an
+              // ordinary page scroll passing over it does not.
+              onWheel={(event) => {
+                if (Math.abs(event.deltaX) <= Math.abs(event.deltaY) && !event.shiftKey) return
                 if (targetRef.current !== null) settle()
                 visitorScrollRef.current = true
               }}
