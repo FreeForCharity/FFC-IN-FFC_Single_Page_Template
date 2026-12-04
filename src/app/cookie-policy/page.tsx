@@ -4,6 +4,7 @@ import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema'
 import { pageMetadata } from '@/lib/page-metadata'
 import { legalContact, publishedPhone, siteConfig } from '@/lib/site.config'
 import ContactEmail from '@/components/ui/ContactEmail'
+import ScrollableTable from '@/components/ui/ScrollableTable'
 import ContactLocation, { hasContactLocation } from '@/components/ui/ContactLocation'
 
 const PAGE_NAME = 'Cookie Policy'
@@ -87,13 +88,19 @@ export default function CookiePolicy() {
             features like storing your cookie consent preferences. These cookies do not store any
             personally identifiable information and cannot be disabled.
           </p>
-          <div className="bg-gray-50 p-4 rounded-lg mb-4 overflow-x-auto">
+          <ScrollableTable label="Essential cookies" className="bg-gray-50 p-4 rounded-lg mb-4">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b">
-                  <th className="text-left py-2 pr-4 text-[#333]">Cookie Name</th>
-                  <th className="text-left py-2 pr-4 text-[#333]">Purpose</th>
-                  <th className="text-left py-2 text-[#333]">Duration</th>
+                  <th scope="col" className="text-left py-2 pr-4 text-[#333]">
+                    Cookie Name
+                  </th>
+                  <th scope="col" className="text-left py-2 pr-4 text-[#333]">
+                    Purpose
+                  </th>
+                  <th scope="col" className="text-left py-2 text-[#333]">
+                    Duration
+                  </th>
                 </tr>
               </thead>
               <tbody>
@@ -104,7 +111,7 @@ export default function CookiePolicy() {
                 </tr>
               </tbody>
             </table>
-          </div>
+          </ScrollableTable>
 
           {/* 3.2 Functional Cookies */}
           <p className="text-[0.875rem] text-[#666] pb-[10px] leading-[1.5rem] font-[500] mt-[1em]">
@@ -124,13 +131,19 @@ export default function CookiePolicy() {
               services (including HubSpot) for form analytics and feedback collection. These
               services are controlled by Microsoft.
             </p>
-            <div className="overflow-x-auto">
+            <ScrollableTable label="Microsoft Forms">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b">
-                    <th className="text-left py-2 pr-4 text-[#333]">Service</th>
-                    <th className="text-left py-2 pr-4 text-[#333]">Purpose</th>
-                    <th className="text-left py-2 text-[#333]">Load Trigger</th>
+                    <th scope="col" className="text-left py-2 pr-4 text-[#333]">
+                      Service
+                    </th>
+                    <th scope="col" className="text-left py-2 pr-4 text-[#333]">
+                      Purpose
+                    </th>
+                    <th scope="col" className="text-left py-2 text-[#333]">
+                      Load Trigger
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
@@ -148,7 +161,7 @@ export default function CookiePolicy() {
                   </tr>
                 </tbody>
               </table>
-            </div>
+            </ScrollableTable>
             <p className="text-xs mt-2 text-gray-600">
               Privacy Policy:{' '}
               <a
@@ -179,13 +192,19 @@ export default function CookiePolicy() {
             <p className="text-sm mb-2 text-[#666]">
               Zero-fee donation processing platform embedded on our website to accept donations.
             </p>
-            <div className="overflow-x-auto">
+            <ScrollableTable label="Zeffy donation platform">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b">
-                    <th className="text-left py-2 pr-4 text-[#333]">Service</th>
-                    <th className="text-left py-2 pr-4 text-[#333]">Purpose</th>
-                    <th className="text-left py-2 text-[#333]">Load Trigger</th>
+                    <th scope="col" className="text-left py-2 pr-4 text-[#333]">
+                      Service
+                    </th>
+                    <th scope="col" className="text-left py-2 pr-4 text-[#333]">
+                      Purpose
+                    </th>
+                    <th scope="col" className="text-left py-2 text-[#333]">
+                      Load Trigger
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
@@ -196,7 +215,7 @@ export default function CookiePolicy() {
                   </tr>
                 </tbody>
               </table>
-            </div>
+            </ScrollableTable>
             <p className="text-xs mt-2 text-gray-600">
               Privacy Policy:{' '}
               <a
@@ -260,13 +279,19 @@ export default function CookiePolicy() {
               website traffic. We use Google Analytics to understand how users interact with our
               website.
             </p>
-            <div className="overflow-x-auto">
+            <ScrollableTable label="Google Analytics cookies">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b">
-                    <th className="text-left py-2 pr-4 text-[#333]">Cookie Name</th>
-                    <th className="text-left py-2 pr-4 text-[#333]">Purpose</th>
-                    <th className="text-left py-2 text-[#333]">Duration</th>
+                    <th scope="col" className="text-left py-2 pr-4 text-[#333]">
+                      Cookie Name
+                    </th>
+                    <th scope="col" className="text-left py-2 pr-4 text-[#333]">
+                      Purpose
+                    </th>
+                    <th scope="col" className="text-left py-2 text-[#333]">
+                      Duration
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
@@ -287,7 +312,7 @@ export default function CookiePolicy() {
                   </tr>
                 </tbody>
               </table>
-            </div>
+            </ScrollableTable>
             <p className="text-xs mt-2 text-gray-600">
               Privacy Policy:{' '}
               <a
@@ -308,13 +333,19 @@ export default function CookiePolicy() {
               Microsoft Clarity is a user behavior analytics tool that helps us understand how users
               interact with our website through session recordings and heatmaps.
             </p>
-            <div className="overflow-x-auto">
+            <ScrollableTable label="Microsoft Clarity cookies">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b">
-                    <th className="text-left py-2 pr-4 text-[#333]">Cookie Name</th>
-                    <th className="text-left py-2 pr-4 text-[#333]">Purpose</th>
-                    <th className="text-left py-2 text-[#333]">Duration</th>
+                    <th scope="col" className="text-left py-2 pr-4 text-[#333]">
+                      Cookie Name
+                    </th>
+                    <th scope="col" className="text-left py-2 pr-4 text-[#333]">
+                      Purpose
+                    </th>
+                    <th scope="col" className="text-left py-2 text-[#333]">
+                      Duration
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
@@ -330,7 +361,7 @@ export default function CookiePolicy() {
                   </tr>
                 </tbody>
               </table>
-            </div>
+            </ScrollableTable>
             <p className="text-xs mt-2 text-gray-600">
               Privacy Policy:{' '}
               <a
@@ -361,13 +392,19 @@ export default function CookiePolicy() {
               The Meta Pixel is an analytics tool that helps us measure the effectiveness of
               advertising by understanding the actions people take on our website.
             </p>
-            <div className="overflow-x-auto">
+            <ScrollableTable label="Meta Pixel cookies">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b">
-                    <th className="text-left py-2 pr-4 text-[#333]">Cookie Name</th>
-                    <th className="text-left py-2 pr-4 text-[#333]">Purpose</th>
-                    <th className="text-left py-2 text-[#333]">Duration</th>
+                    <th scope="col" className="text-left py-2 pr-4 text-[#333]">
+                      Cookie Name
+                    </th>
+                    <th scope="col" className="text-left py-2 pr-4 text-[#333]">
+                      Purpose
+                    </th>
+                    <th scope="col" className="text-left py-2 text-[#333]">
+                      Duration
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
@@ -383,7 +420,7 @@ export default function CookiePolicy() {
                   </tr>
                 </tbody>
               </table>
-            </div>
+            </ScrollableTable>
             <p className="text-xs mt-2 text-gray-600">
               Privacy Policy:{' '}
               <a
@@ -411,13 +448,19 @@ export default function CookiePolicy() {
               browser sending Global Privacy Control, both stop them being set and delete the ones
               already on your device.
             </p>
-            <div className="overflow-x-auto">
+            <ScrollableTable label="Google Ads conversion cookies">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b">
-                    <th className="text-left py-2 pr-4 text-[#333]">Cookie Name</th>
-                    <th className="text-left py-2 pr-4 text-[#333]">Purpose</th>
-                    <th className="text-left py-2 text-[#333]">Duration</th>
+                    <th scope="col" className="text-left py-2 pr-4 text-[#333]">
+                      Cookie Name
+                    </th>
+                    <th scope="col" className="text-left py-2 pr-4 text-[#333]">
+                      Purpose
+                    </th>
+                    <th scope="col" className="text-left py-2 text-[#333]">
+                      Duration
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
@@ -446,7 +489,7 @@ export default function CookiePolicy() {
                   </tr>
                 </tbody>
               </table>
-            </div>
+            </ScrollableTable>
             <p className="text-xs mt-2 text-gray-600">
               We do <strong>not</strong> enable personalized or remarketing advertising. Ad Grants
               accounts cannot use it, and we leave that signal switched off.

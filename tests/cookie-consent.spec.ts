@@ -213,7 +213,7 @@ test.describe('Cookie Preferences Modal', () => {
     test(`closing with ${how} discards unsaved toggles`, async ({ page }) => {
       await page.getByRole('button', { name: testConfig.cookieConsent.buttons.customize }).click()
       const modal = page.locator('dialog[open]')
-      const analyticsToggle = modal.getByRole('checkbox', { name: 'Enable analytics cookies' })
+      const analyticsToggle = modal.getByRole('switch', { name: 'Enable analytics cookies' })
       await analyticsToggle.click({ force: true })
       await expect(analyticsToggle).toBeChecked()
 
@@ -223,7 +223,7 @@ test.describe('Cookie Preferences Modal', () => {
 
       await page.getByRole('button', { name: testConfig.cookieConsent.buttons.customize }).click()
       await expect(
-        page.locator('dialog[open]').getByRole('checkbox', { name: 'Enable analytics cookies' })
+        page.locator('dialog[open]').getByRole('switch', { name: 'Enable analytics cookies' })
       ).not.toBeChecked()
     })
   }
@@ -289,12 +289,12 @@ test.describe('Cookie Preferences Modal', () => {
     const modal = page.locator('dialog[open]')
     await expect(modal).toBeVisible()
 
-    // Find analytics toggle (the checkbox with aria-label)
-    const analyticsToggle = modal.getByRole('checkbox', { name: 'Enable analytics cookies' })
+    // Find analytics toggle (a checkbox exposed as a switch)
+    const analyticsToggle = modal.getByRole('switch', { name: 'Enable analytics cookies' })
     await expect(analyticsToggle).not.toBeChecked()
 
     // Find marketing toggle
-    const marketingToggle = modal.getByRole('checkbox', { name: 'Enable marketing cookies' })
+    const marketingToggle = modal.getByRole('switch', { name: 'Enable marketing cookies' })
     await expect(marketingToggle).not.toBeChecked()
 
     // Toggle analytics on (use force: true because the toggle switch has an overlay div)
@@ -314,7 +314,7 @@ test.describe('Cookie Preferences Modal', () => {
     await expect(modal).toBeVisible()
 
     // Enable only analytics (not marketing) - use force: true because the toggle switch has an overlay div
-    const analyticsToggle = modal.getByRole('checkbox', { name: 'Enable analytics cookies' })
+    const analyticsToggle = modal.getByRole('switch', { name: 'Enable analytics cookies' })
     await analyticsToggle.click({ force: true })
     await expect(analyticsToggle).toBeChecked()
 
