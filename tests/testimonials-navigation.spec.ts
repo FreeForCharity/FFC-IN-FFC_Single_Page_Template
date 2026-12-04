@@ -323,3 +323,119 @@ test('an interrupted jump leaves the dots on the slide where it stopped', async 
     'true'
   )
 })
+
+test('a swipe to another slide is announced', async ({ page }) => {
+  test.skip(!navigable, 'Fewer than two testimonials on this site')
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await page.goto('/')
+  const { region } = carousel(page)
+  await expect(async () => {
+    await region.getByRole('button', { name: /testimonials$/ }).click()
+    await expect(region.getByRole('button', { name: 'Play testimonials' })).toBeVisible({
+      timeout: 1000,
+    })
+  }).toPass({ timeout: 15_000 })
+  await expect(region.locator('[aria-live="polite"]')).toHaveText('')
+
+  // Move the row with the keyboard, as a swipe or trackpad would: no arrow
+  // button or dot involved.
+  await region.getByRole('group', { name: 'Testimonial slides' }).focus()
+  await page.keyboard.press('ArrowRight')
+  await expectShown(page, 1)
+  await expect(region.locator('[aria-live="polite"]')).toHaveText(`Testimonial 2 of ${count}`)
+})
+
+test('Next then Prev at once stays on the first slide', async ({ page }) => {
+  test.skip(!navigable, 'Fewer than two testimonials on this site')
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await page.goto('/')
+  const { region } = carousel(page)
+  await expect(async () => {
+    await region.getByRole('button', { name: /testimonials$/ }).click()
+    await expect(region.getByRole('button', { name: 'Play testimonials' })).toBeVisible({
+      timeout: 1000,
+    })
+  }).toPass({ timeout: 15_000 })
+
+  // Press Prev after React has handled Next but before Next's smooth scroll
+  // has moved the row (a microtask, not a frame, later).
+  const before = await region
+    .getByRole('button', { name: 'Next testimonial' })
+    .evaluate(async (next: HTMLButtonElement) => {
+      const row = document.querySelector('[aria-label="Testimonial slides"]') as HTMLElement
+      next.click()
+      for (let i = 0; i < 5; i++) await Promise.resolve()
+      const state = {
+        left: row.scrollLeft,
+        active: document
+          .querySelector('[aria-label="Go to testimonial 2"]')
+          ?.getAttribute('aria-current'),
+      }
+      ;(document.querySelector('[aria-label="Previous testimonial"]') as HTMLButtonElement).click()
+      return state
+    })
+  // The scenario held: Next was registered and the row had not moved yet.
+  expect(before).toEqual({ left: 0, active: 'true' })
+  // Give an uncancelled scroll time to land on slide 2.
+  await page.waitForTimeout(1500)
+  await expectShown(page, 0)
+  await expect(region.locator('[aria-live="polite"]')).not.toHaveText(/Testimonial 2 of/)
+})
+
+test('a click on the slides during a rotation does not announce the rotation', async ({ page }) => {
+  test.skip(!rotatable, 'Fewer than three testimonials on this site')
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await page.goto('/')
+  await page.mouse.move(0, 0) // keep the pointer off the carousel
+  const { region } = carousel(page)
+  // Wait for the first rotation to start, then press on the slides at once,
+  // while its smooth scroll is still under way.
+  const moved = await page.evaluate(
+    () =>
+      new Promise<boolean>((resolve) => {
+        const dot2 = document.querySelector('[aria-label="Go to testimonial 2"]') as HTMLElement
+        const row = document.querySelector('[aria-label="Testimonial slides"]') as HTMLElement
+        const observer = new MutationObserver(() => {
+          if (dot2.getAttribute('aria-current') !== 'true') return
+          observer.disconnect()
+          row.dispatchEvent(
+            new PointerEvent('pointerdown', { pointerType: 'mouse', bubbles: true })
+          )
+          resolve(row.scrollLeft < row.clientWidth - 2)
+        })
+        observer.observe(dot2, { attributes: true })
+      })
+  )
+  // The press landed before the rotation's scroll finished.
+  expect(moved).toBe(true)
+  await expectShown(page, 1)
+  await expect(region.locator('[aria-live="polite"]')).toHaveText('')
+})
+
+test('a page scroll over the slides during a rotation does not announce it', async ({ page }) => {
+  test.skip(!rotatable, 'Fewer than three testimonials on this site')
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await page.goto('/')
+  await page.mouse.move(0, 0) // keep the pointer off the carousel
+  const { region } = carousel(page)
+  // Wait for the first rotation to start, then send an ordinary vertical
+  // wheel over the row while its smooth scroll is still under way.
+  const moved = await page.evaluate(
+    () =>
+      new Promise<boolean>((resolve) => {
+        const dot2 = document.querySelector('[aria-label="Go to testimonial 2"]') as HTMLElement
+        const row = document.querySelector('[aria-label="Testimonial slides"]') as HTMLElement
+        const observer = new MutationObserver(() => {
+          if (dot2.getAttribute('aria-current') !== 'true') return
+          observer.disconnect()
+          row.dispatchEvent(new WheelEvent('wheel', { deltaY: 120, bubbles: true }))
+          resolve(row.scrollLeft < row.clientWidth - 2)
+        })
+        observer.observe(dot2, { attributes: true })
+      })
+  )
+  // The wheel landed before the rotation's scroll finished.
+  expect(moved).toBe(true)
+  await expectShown(page, 1)
+  await expect(region.locator('[aria-live="polite"]')).toHaveText('')
+})

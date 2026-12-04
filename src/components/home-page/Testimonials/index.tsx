@@ -45,7 +45,18 @@ const TestimonialSlider: React.FC = () => {
   const [announcement, setAnnouncement] = useState('')
   // The slide a programmatic scroll is heading to, while it is under way.
   const targetRef = useRef<number | null>(null)
+  // Counts goTo calls, so a scroll that was overtaken by a newer one does not
+  // settle the carousel when it finishes.
+  const scrollIdRef = useRef(0)
+  // True while goTo's scroll may still be moving the row.
+  const inFlightRef = useRef(false)
+  // True once the visitor starts moving the row themselves (touch, wheel or
+  // keyboard), until the next goTo: only then is a new slide in view their
+  // doing, and announced. A scroll goTo started, such as a rotation, is not.
+  const visitorScrollRef = useRef(false)
   const settleTimerRef = useRef<number | undefined>(undefined)
+  // The slide last shown, to tell a swipe to a new slide from a re-read.
+  const shownRef = useRef(0)
   const reducedMotion = useReducedMotion()
   const rotating = count > 1 && !paused && !hovered && !reducedMotion
 
@@ -64,12 +75,23 @@ const TestimonialSlider: React.FC = () => {
   /** Stop waiting for goTo's scroll and trust the scroll position again. */
   const settle = () => {
     targetRef.current = null
-    window.clearTimeout(settleTimerRef.current)
     const index = readIndex()
     if (index !== null) setActiveIndex(index)
   }
 
+  /** goTo's scroll number `scrollId` is over: read where it stopped. */
+  const finish = (scrollId: number) => {
+    if (scrollId !== scrollIdRef.current) return
+    window.clearTimeout(settleTimerRef.current)
+    inFlightRef.current = false
+    settle()
+  }
+
   useEffect(() => () => window.clearTimeout(settleTimerRef.current), [])
+
+  useEffect(() => {
+    shownRef.current = activeIndex
+  }, [activeIndex])
 
   useEffect(() => {
     const scroller = scrollerRef.current
@@ -88,16 +110,21 @@ const TestimonialSlider: React.FC = () => {
         if (index === null) return
         if (targetRef.current !== null) {
           if (index !== targetRef.current) return
-          settle()
+          finish(scrollIdRef.current)
           return
         }
+        // No goTo scroll is under way, so the visitor moved the slides
+        // themselves (swipe, trackpad or keyboard): announce it, as the
+        // arrows and dots do.
+        if (visitorScrollRef.current && index !== shownRef.current)
+          setAnnouncement(`Testimonial ${index + 1} of ${count}`)
         setActiveIndex(index)
       },
       { root: scroller, threshold: 0.6 }
     )
     slideRefs.current.forEach((slide) => slide && observer.observe(slide))
     return () => observer.disconnect()
-    // readIndex and settle only read refs and count.
+    // readIndex, settle and finish only read refs and count.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [count])
 
@@ -108,20 +135,40 @@ const TestimonialSlider: React.FC = () => {
     setActiveIndex(index)
     if (byVisitor) setAnnouncement(`Testimonial ${index + 1} of ${count}`)
     window.clearTimeout(settleTimerRef.current)
-    // Already there: nothing will scroll, so there is nothing to wait for.
+    visitorScrollRef.current = false
+    const scrollId = ++scrollIdRef.current
+    // Already there: nothing needs to scroll. But an earlier scroll may still
+    // be heading elsewhere (Next then Prev before the row moved), so pin the
+    // row to this slide, which also stops that scroll on a snap point.
     if (Math.abs(Math.abs(scroller.scrollLeft) - slide.offsetLeft) < 2) {
+      if (inFlightRef.current) scroller.scrollTo?.({ left: slide.offsetLeft, behavior: 'instant' })
+      inFlightRef.current = false
       targetRef.current = null
       return
     }
     targetRef.current = index
-    // If the scroll never arrives (interrupted, say), read where it stopped.
-    settleTimerRef.current = window.setTimeout(settle, 1500)
+    inFlightRef.current = true
+    const atTarget = () => Math.abs(Math.abs(scroller.scrollLeft) - slide.offsetLeft) < 2
+    // Backstop: if the scroll is interrupted and never reaches the slide,
+    // read where it stopped.
+    settleTimerRef.current = window.setTimeout(() => finish(scrollId), 1500)
     // Scroll only the row of slides: scrollIntoView would also move the page
     // whenever the carousel is partly off screen, even during rotation.
-    scroller.scrollTo?.({
+    const result: unknown = scroller.scrollTo?.({
       left: slide.offsetLeft,
       behavior: reducedMotion ? 'instant' : 'smooth',
     })
+    // Browsers with scroll promises say when the scroll is over (Modern Web
+    // Guidance: ui-behaviors/scroll-completion-effects); older ones fire
+    // scrollend. Either way, finish as soon as the row is on the slide. A
+    // scroll that ended elsewhere (interrupted) is left to the backstop, or
+    // to the observer if the row still reaches the slide.
+    const onEnd = () => atTarget() && finish(scrollId)
+    if (result instanceof Promise) {
+      result.then(onEnd, onEnd)
+    } else {
+      scroller.addEventListener('scrollend', onEnd, { once: true })
+    }
   }
 
   // Rotation: one timer per slide, so a manual move restarts the countdown.
@@ -194,9 +241,21 @@ const TestimonialSlider: React.FC = () => {
               // or wheel on them overrides a scroll goTo started.
               onPointerDown={(event) => {
                 if (targetRef.current !== null) settle()
-                if (event.pointerType !== 'mouse') setPaused(true)
+                if (event.pointerType !== 'mouse') {
+                  setPaused(true)
+                  visitorScrollRef.current = true
+                }
               }}
-              onWheel={() => targetRef.current !== null && settle()}
+              // Only a sideways wheel or trackpad swipe moves the row; an
+              // ordinary page scroll passing over it does not.
+              onWheel={(event) => {
+                if (Math.abs(event.deltaX) <= Math.abs(event.deltaY) && !event.shiftKey) return
+                if (targetRef.current !== null) settle()
+                visitorScrollRef.current = true
+              }}
+              onKeyDown={() => {
+                visitorScrollRef.current = true
+              }}
               className="relative flex overflow-x-auto snap-x snap-mandatory overscroll-x-contain scrollbar-hide rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E16820]"
             >
               {testimonials.map((t, idx) => (
