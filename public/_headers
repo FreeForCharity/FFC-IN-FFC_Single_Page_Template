@@ -29,6 +29,9 @@
 # - HSTS does NOT set `preload`; that flag is a binding promise template
 #   users cannot honor without submitting their domain to hstspreload.org.
 #   Child sites that want preload should opt in explicitly after submission.
+# - Permissions-Policy allows `payment` for this site and Zeffy only, so the
+#   embedded donation form can offer Apple Pay / Google Pay (the iframe also
+#   carries allow="payment"). Every other powerful feature stays off.
 # - COOP is `same-origin-allow-popups` so OAuth popups from Microsoft Forms,
 #   Zeffy, and other embedded payment / signup flows can postMessage back.
 # - CORP is `cross-origin` so the open graph image and SVG/PNG assets remain
@@ -37,7 +40,7 @@
   X-Frame-Options: SAMEORIGIN
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=(), interest-cohort=()
+  Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(self "https://www.zeffy.com"), usb=(), interest-cohort=()
   Strict-Transport-Security: max-age=63072000; includeSubDomains
   Cross-Origin-Opener-Policy: same-origin-allow-popups
   Cross-Origin-Resource-Policy: cross-origin
