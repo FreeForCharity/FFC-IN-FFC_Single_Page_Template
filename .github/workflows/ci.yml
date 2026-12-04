@@ -1,9 +1,20 @@
 name: CI - Build and Test
 
 on:
-  # Runs on all pull requests
+  # No `branches:` filter on `pull_request:`. GitHub matches that filter against
+  # the BASE ref, so with `branches: ['main']` this workflow -- and every check
+  # it supplies -- never ran on a PR stacked on another feature branch. The
+  # checks were ABSENT, not failing, so such a PR showed a green list with
+  # nothing distinguishing "validated" from "never examined". Measured on
+  # FFC-IN-Footer_Only_Template#178, reviewed and merged with one 7-second
+  # check green while the real suite ran only afterwards.
+  #
+  # The cost is real and accepted: a stacked PR now runs this suite too.
+  # Stacked PRs are rare here, and the alternative -- a check that is sometimes
+  # silently absent -- is the defect. The hub made the same call in 722-ci.yml.
+  #
+  # Refs FreeForCharity/FFC-Cloudflare-Automation#1325 and #1517.
   pull_request:
-    branches: ['main']
 
   # Runs on pushes to main (before deploy)
   push:
