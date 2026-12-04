@@ -65,7 +65,7 @@ const ApplicationFormButton: React.FC<ApplicationFormButtonProps> = ({
         onClick={openPopup}
         className={`
           rounded-[20px] border-[5px] border-[#2A6682] flex items-center justify-center 
-          text-black font-[400] text-[25px] px-[28px] py-[16px] 
+          text-black font-[400] text-[1.5625rem] px-[28px] py-[16px] 
           hover:bg-[#2A6682] hover:text-white transition-all duration-300
           ${className}
          lato-font`}

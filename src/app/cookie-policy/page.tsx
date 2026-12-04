@@ -28,18 +28,18 @@ export default function CookiePolicy() {
       <BreadcrumbSchema name={PAGE_NAME} path={CANONICAL_PATH} />
       <div className="py-[27px] w-[90%] md:w-[80%] mx-auto">
         <div className="aria-font">
-          <h1 className="text-[30px] text-[#333] pb-[10px] leading-[1em] font-[500]">
+          <h1 className="text-[1.875rem] text-[#333] pb-[10px] leading-[1em] font-[500]">
             <strong>Cookie Policy</strong>
           </h1>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
+          <p className="text-[0.875rem] text-[#666] pb-[10px] leading-[1.5rem] font-[500]">
             <em>Last Updated: {LAST_UPDATED}</em>
           </p>
 
           {/* Section 1 */}
-          <h2 className="text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
+          <h2 className="text-[1.625rem] leading-[1.625rem] font-[700] text-[#333] mb-[10px]">
             <strong>1. What Are Cookies?</strong>
           </h2>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
+          <p className="text-[0.875rem] text-[#666] pb-[10px] leading-[1.5rem] font-[500]">
             Cookies are small text files that are placed on your device when you visit a website.
             They are widely used to make websites work more efficiently and provide information to
             website owners. Cookies can be &quot;persistent&quot; or &quot;session&quot; cookies.
@@ -48,41 +48,41 @@ export default function CookiePolicy() {
           </p>
 
           {/* Section 2 */}
-          <h2 className="text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
+          <h2 className="text-[1.625rem] leading-[1.625rem] font-[700] text-[#333] mb-[10px]">
             <strong>2. How We Use Cookies</strong>
           </h2>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
+          <p className="text-[0.875rem] text-[#666] pb-[10px] leading-[1.5rem] font-[500]">
             When you visit our website, we use cookies to:
           </p>
           <ul className="list-disc list-inside space-y-[4px] pb-[1em]">
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
+            <li className="text-[0.875rem] text-[#666] leading-[1.5rem] font-[500]">
               Remember your cookie consent preferences
             </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
+            <li className="text-[0.875rem] text-[#666] leading-[1.5rem] font-[500]">
               Understand how you use our website (in the EEA, the UK and Switzerland only after you
               accept; elsewhere from your first visit — see &quot;When we ask permission first&quot;
               in Section 3.3)
             </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
+            <li className="text-[0.875rem] text-[#666] leading-[1.5rem] font-[500]">
               Analyze website traffic and user behavior (in the EEA, the UK and Switzerland only
               after you accept; elsewhere from your first visit — see &quot;When we ask permission
               first&quot; in Section 3.3)
             </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
+            <li className="text-[0.875rem] text-[#666] leading-[1.5rem] font-[500]">
               Improve our website and user experience
             </li>
           </ul>
 
           {/* Section 3 */}
-          <h2 className="text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
+          <h2 className="text-[1.625rem] leading-[1.625rem] font-[700] text-[#333] mb-[10px]">
             <strong>3. Types of Cookies We Use</strong>
           </h2>
 
           {/* 3.1 Necessary Cookies */}
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
+          <p className="text-[0.875rem] text-[#666] pb-[10px] leading-[1.5rem] font-[500]">
             <strong>3.1 Necessary Cookies (Always Active)</strong>
           </p>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
+          <p className="text-[0.875rem] text-[#666] pb-[10px] leading-[1.5rem] font-[500]">
             These cookies are essential for the website to function properly. They enable basic
             features like storing your cookie consent preferences. These cookies do not store any
             personally identifiable information and cannot be disabled.
@@ -107,10 +107,10 @@ export default function CookiePolicy() {
           </div>
 
           {/* 3.2 Functional Cookies */}
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500] mt-[1em]">
+          <p className="text-[0.875rem] text-[#666] pb-[10px] leading-[1.5rem] font-[500] mt-[1em]">
             <strong>3.2 Functional Cookies (Always Active)</strong>
           </p>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
+          <p className="text-[0.875rem] text-[#666] pb-[10px] leading-[1.5rem] font-[500]">
             These cookies enable essential functionality such as donation processing and application
             forms. They are necessary for these services to work and cannot be disabled if you wish
             to use these features.
@@ -211,10 +211,10 @@ export default function CookiePolicy() {
           </div>
 
           {/* 3.3 Analytics Cookies */}
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500] mt-[1em]">
+          <p className="text-[0.875rem] text-[#666] pb-[10px] leading-[1.5rem] font-[500] mt-[1em]">
             <strong>3.3 Analytics Cookies</strong>
           </p>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
+          <p className="text-[0.875rem] text-[#666] pb-[10px] leading-[1.5rem] font-[500]">
             These cookies help us understand how visitors interact with our website by collecting
             and reporting information anonymously. We use this information to improve our website
             and user experience.
@@ -345,10 +345,10 @@ export default function CookiePolicy() {
           </div>
 
           {/* 3.4 Marketing Cookies */}
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500] mt-[1em]">
+          <p className="text-[0.875rem] text-[#666] pb-[10px] leading-[1.5rem] font-[500] mt-[1em]">
             <strong>3.4 Marketing Cookies (Requires Consent)</strong>
           </p>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
+          <p className="text-[0.875rem] text-[#666] pb-[10px] leading-[1.5rem] font-[500]">
             These cookies are used to track visitors across websites. The intention is to display
             ads that are relevant and engaging for users and thereby more valuable for publishers
             and advertisers.
@@ -454,69 +454,69 @@ export default function CookiePolicy() {
           </div>
 
           {/* Section 4 */}
-          <h2 className="text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
+          <h2 className="text-[1.625rem] leading-[1.625rem] font-[700] text-[#333] mb-[10px]">
             <strong>4. How to Manage Cookies</strong>
           </h2>
 
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
+          <p className="text-[0.875rem] text-[#666] pb-[10px] leading-[1.5rem] font-[500]">
             You have several options for managing cookies:
           </p>
 
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
+          <p className="text-[0.875rem] text-[#666] pb-[10px] leading-[1.5rem] font-[500]">
             <strong>4.1 Cookie Consent Banner</strong>
           </p>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
+          <p className="text-[0.875rem] text-[#666] pb-[10px] leading-[1.5rem] font-[500]">
             When you first visit our website, you&apos;ll see a cookie consent banner. You can:
           </p>
           <ul className="list-disc list-inside space-y-[4px] pb-[1em]">
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
+            <li className="text-[0.875rem] text-[#666] leading-[1.5rem] font-[500]">
               <strong>Accept All:</strong> Allow all cookies including analytics and marketing
             </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
+            <li className="text-[0.875rem] text-[#666] leading-[1.5rem] font-[500]">
               <strong>Decline All:</strong> Only essential cookies will be used
             </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
+            <li className="text-[0.875rem] text-[#666] leading-[1.5rem] font-[500]">
               <strong>Customize:</strong> Choose which types of cookies you want to allow
             </li>
           </ul>
 
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500] mt-[1em]">
+          <p className="text-[0.875rem] text-[#666] pb-[10px] leading-[1.5rem] font-[500] mt-[1em]">
             <strong>4.2 Browser Settings</strong>
           </p>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
+          <p className="text-[0.875rem] text-[#666] pb-[10px] leading-[1.5rem] font-[500]">
             Most web browsers allow you to control cookies through their settings. You can
             typically:
           </p>
           <ul className="list-disc list-inside space-y-[4px] pb-[1em]">
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
+            <li className="text-[0.875rem] text-[#666] leading-[1.5rem] font-[500]">
               View what cookies are stored and delete them individually
             </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
+            <li className="text-[0.875rem] text-[#666] leading-[1.5rem] font-[500]">
               Block third-party cookies
             </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
+            <li className="text-[0.875rem] text-[#666] leading-[1.5rem] font-[500]">
               Block all cookies from specific websites
             </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
+            <li className="text-[0.875rem] text-[#666] leading-[1.5rem] font-[500]">
               Block all cookies from being set
             </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
+            <li className="text-[0.875rem] text-[#666] leading-[1.5rem] font-[500]">
               Delete all cookies when you close your browser
             </li>
           </ul>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
+          <p className="text-[0.875rem] text-[#666] pb-[10px] leading-[1.5rem] font-[500]">
             Please note that if you block all cookies, you may not be able to use all features of
             our website.
           </p>
 
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500] mt-[1em]">
+          <p className="text-[0.875rem] text-[#666] pb-[10px] leading-[1.5rem] font-[500] mt-[1em]">
             <strong>4.3 Opt-Out Links</strong>
           </p>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
+          <p className="text-[0.875rem] text-[#666] pb-[10px] leading-[1.5rem] font-[500]">
             You can opt out of specific third-party cookies:
           </p>
           <ul className="list-disc list-inside space-y-[4px] pb-[1em]">
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
+            <li className="text-[0.875rem] text-[#666] leading-[1.5rem] font-[500]">
               <strong>Google Analytics:</strong>{' '}
               <a
                 href="https://tools.google.com/dlpage/gaoptout"
@@ -527,7 +527,7 @@ export default function CookiePolicy() {
                 Google Analytics Opt-out Browser Add-on
               </a>
             </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
+            <li className="text-[0.875rem] text-[#666] leading-[1.5rem] font-[500]">
               <strong>Meta (Facebook):</strong>{' '}
               <a
                 href="https://www.facebook.com/settings/?tab=ads"
@@ -541,10 +541,10 @@ export default function CookiePolicy() {
           </ul>
 
           {/* Section 5 */}
-          <h2 className="text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
+          <h2 className="text-[1.625rem] leading-[1.625rem] font-[700] text-[#333] mb-[10px]">
             <strong>5. Do Not Track and Global Privacy Control</strong>
           </h2>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
+          <p className="text-[0.875rem] text-[#666] pb-[10px] leading-[1.5rem] font-[500]">
             This site reads the Global Privacy Control (GPC) signal and treats it as an opt-out of
             advertising data sharing, applied before any Google tag loads — so a browser sending GPC
             never has advertising cookies set. We do share advertising data with Google to measure
@@ -561,38 +561,38 @@ export default function CookiePolicy() {
           </p>
 
           {/* Section 6 */}
-          <h2 className="text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
+          <h2 className="text-[1.625rem] leading-[1.625rem] font-[700] text-[#333] mb-[10px]">
             <strong>6. Updates to This Cookie Policy</strong>
           </h2>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
+          <p className="text-[0.875rem] text-[#666] pb-[10px] leading-[1.5rem] font-[500]">
             We may update this Cookie Policy from time to time to reflect changes in our practices
             or for other operational, legal, or regulatory reasons. Please review this policy
             periodically for changes.
           </p>
 
           {/* Section 7 */}
-          <h2 className="text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
+          <h2 className="text-[1.625rem] leading-[1.625rem] font-[700] text-[#333] mb-[10px]">
             <strong>7. Contact Us</strong>
           </h2>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
+          <p className="text-[0.875rem] text-[#666] pb-[10px] leading-[1.5rem] font-[500]">
             If you have questions about our use of cookies, please contact us:
           </p>
           <ul className="list-inside list-disc space-y-[4px] pb-[1em]">
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
+            <li className="text-[0.875rem] text-[#666] leading-[1.5rem] font-[500]">
               <strong>Organization:</strong> {siteConfig.name}
             </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
+            <li className="text-[0.875rem] text-[#666] leading-[1.5rem] font-[500]">
               <strong>Email:</strong>{' '}
               <ContactEmail email={legal.email} className="text-blue-600 underline" />
             </li>
             {legal.name && (
-              <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
+              <li className="text-[0.875rem] text-[#666] leading-[1.5rem] font-[500]">
                 <strong>Emergency Contact:</strong> {legal.name}
               </li>
             )}
             {/* Only a configured number is shown, matching the footer's phone guard. */}
             {phone && (
-              <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
+              <li className="text-[0.875rem] text-[#666] leading-[1.5rem] font-[500]">
                 <strong>Phone:</strong>{' '}
                 <a href={`tel:${phone.tel}`} className="text-blue-600 underline">
                   {phone.display}
@@ -600,17 +600,17 @@ export default function CookiePolicy() {
               </li>
             )}
             {hasContactLocation() && (
-              <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
+              <li className="text-[0.875rem] text-[#666] leading-[1.5rem] font-[500]">
                 <strong>Location:</strong> <ContactLocation />
               </li>
             )}
           </ul>
 
           {/* Section 8 */}
-          <h2 className="text-[26px] leading-[26px] font-[700] text-[#333] mb-[10px]">
+          <h2 className="text-[1.625rem] leading-[1.625rem] font-[700] text-[#333] mb-[10px]">
             <strong>8. More Information</strong>
           </h2>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
+          <p className="text-[0.875rem] text-[#666] pb-[10px] leading-[1.5rem] font-[500]">
             For more information about how we handle your personal data, please see our{' '}
             <Link href="/privacy-policy" className="text-blue-600 underline">
               Privacy Policy

@@ -340,9 +340,35 @@ describe('check-drift: Google-hosted fonts', () => {
   })
 })
 
+type PxFinding = { path: string; line: number; cls: string; fix: string }
+
+describe('check-drift: px text sizes (OS text scaling)', () => {
+  const findings = (body: string, path = 'src/components/x.tsx') =>
+    callInChild<PxFinding[]>('pxTextSizeFindings', [{ path, body }])
+
+  it('flags px font sizes and line heights, with the rem fix and line', () => {
+    const body = '<p\n  className="md:text-[14px] leading-[24px] text-[14.5px]"\n/>'
+    expect(findings(body)).toEqual([
+      { path: 'src/components/x.tsx', line: 2, cls: 'text-[14px]', fix: 'text-[0.875rem]' },
+      { path: 'src/components/x.tsx', line: 2, cls: 'leading-[24px]', fix: 'leading-[1.5rem]' },
+      { path: 'src/components/x.tsx', line: 2, cls: 'text-[14.5px]', fix: 'text-[0.9063rem]' },
+    ])
+  })
+
+  it('does not flag rem sizes, colors, other px utilities or comments', () => {
+    const body = [
+      '<p className="text-[0.875rem] leading-[1.5rem] text-[#2a6682] w-[14px] gap-[24px]" />',
+      '// was text-[14px]',
+      '/* leading-[24px] */',
+    ].join('\n')
+    expect(findings(body)).toEqual([])
+  })
+})
+
 describe('check-drift script (end to end)', () => {
   it('passes against this repo — no live workflow discards next.config.ts', () => {
     const out = execFileSync(process.execPath, [script], { encoding: 'utf8' })
     expect(out).toContain('No drift')
+    expect(out).not.toContain('sizes text in px')
   })
 })

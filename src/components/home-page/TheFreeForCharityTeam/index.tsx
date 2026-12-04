@@ -35,12 +35,12 @@ const index = () => {
 
   return (
     <div id="team" className="py-[50px]">
-      <h2 className="font-[400] text-[40px] lg:text-[48px]  tracking-[0] text-center mx-auto mb-[50px] faustina-font">
+      <h2 className="font-[400] text-[2.5rem] lg:text-[3rem]  tracking-[0] text-center mx-auto mb-[50px] faustina-font">
         {teamHeading(siteConfig.name)}
       </h2>
 
       {configuredTeam.length === 0 && (
-        <PendingNote className="text-center text-[20px] text-gray-700 lato-font" />
+        <PendingNote className="text-center text-[1.25rem] text-gray-700 lato-font" />
       )}
       <div className="w-[90%] mx-auto py-[40px]">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3  items-stretch justify-center mb-[50px] gap-[30px]">

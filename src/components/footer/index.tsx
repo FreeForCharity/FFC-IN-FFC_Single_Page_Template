@@ -18,7 +18,7 @@ import {
 import PendingNote from '@/components/ui/PendingNote'
 
 // Footer-standard placeholder styling on the black footer background.
-const PENDING_NOTE_CLASS = 'text-[15px] text-gray-300'
+const PENDING_NOTE_CLASS = 'text-[0.9375rem] text-gray-300'
 
 // Maps a social link's label (as defined in siteConfig.social) to an icon.
 // Unknown labels fall back to a generic link icon (FiLink2) so a charity
@@ -51,7 +51,7 @@ const Footer: React.FC = () => {
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 py-12 px-4 md:px-6 lg:px-8">
         {/* Column 1: Endorsements */}
         <div className="space-y-6 px-4 sm:px-0">
-          <h2 className="text-[28px] text-white">Endorsements</h2>
+          <h2 className="text-[1.75rem] text-white">Endorsements</h2>
 
           <div className="space-y-4">
             {/* The seal and the direct link are transparency claims. The seal
@@ -80,7 +80,7 @@ const Footer: React.FC = () => {
             )}
             {isPending('guidestar') && (
               <div>
-                <p className="font-[500] text-[22px]">GuideStar / Candid Profile</p>
+                <p className="font-[500] text-[1.375rem]">GuideStar / Candid Profile</p>
                 <PendingNote className={PENDING_NOTE_CLASS} />
               </div>
             )}
@@ -91,7 +91,7 @@ const Footer: React.FC = () => {
                   border-2 border-[#2ea3f2] bg-black px-5 py-2.5 text-[#2ea3f2]
                   transition-all duration-300 hover:border-transparent aria-font"
               >
-                <span className="text-[17px] font-medium leading-tight sm:text-[18px] md:text-[20px] transition-transform duration-300 group-hover:-translate-x-1">
+                <span className="text-[1.0625rem] font-medium leading-tight sm:text-[1.125rem] md:text-[1.25rem] transition-transform duration-300 group-hover:-translate-x-1">
                   Direct GuideStar Profile Link
                 </span>
 
@@ -106,7 +106,7 @@ const Footer: React.FC = () => {
                 (the charity has none) drops the line rather than print "EIN:". */}
             {(ein || isPending('ein')) && (
               <p>
-                <span className="font-[500] text-[22px]">
+                <span className="font-[500] text-[1.375rem]">
                   {isPending('ein') ? `${siteConfig.name} EIN:` : `${siteConfig.name} EIN: ${ein}`}
                 </span>
                 {isPending('ein') && <PendingNote className={PENDING_NOTE_CLASS} />}
@@ -120,7 +120,7 @@ const Footer: React.FC = () => {
                   href={irsStatusHref()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="underline text-[18px] aria-font"
+                  className="underline text-[1.125rem] aria-font"
                 >
                   Verify our IRS 501(c)(3) status (ProPublica)
                 </a>
@@ -131,7 +131,7 @@ const Footer: React.FC = () => {
 
         {/* Column 2: Quick Links */}
         <div className="space-y-6 px-4 sm:px-0">
-          <h2 className="text-[28px] text-white">Quick Links</h2>
+          <h2 className="text-[1.75rem] text-white">Quick Links</h2>
 
           <nav aria-label="Quick links">
             <ul className="space-y-2 text-sm lato-font">
@@ -160,7 +160,7 @@ const Footer: React.FC = () => {
                       href={link.href}
                       target={isExternal ? '_blank' : undefined}
                       rel={isExternal ? 'noopener noreferrer' : undefined}
-                      className="hover:text-[#F58C23] hover:tracking-widest transition-all text-[16px] font-[500]"
+                      className="hover:text-[#F58C23] hover:tracking-widest transition-all text-[1rem] font-[500]"
                     >
                       {link.name}
                     </Link>
@@ -174,7 +174,7 @@ const Footer: React.FC = () => {
           </nav>
 
           <div className="space-y-3">
-            <h3 className="text-[28px] text-white">{siteConfig.name} Policy</h3>
+            <h3 className="text-[1.75rem] text-white">{siteConfig.name} Policy</h3>
             <nav aria-label="Policy links">
               <ul className="space-y-1 text-sm lato-font">
                 {/* FFC footer standard: six policy pages, every one the site's
@@ -210,7 +210,7 @@ const Footer: React.FC = () => {
                   <li key={link.name}>
                     <Link
                       href={link.href}
-                      className="hover:text-[#F58C23] hover:tracking-widest transition-all text-[16px] font-[500]"
+                      className="hover:text-[#F58C23] hover:tracking-widest transition-all text-[1rem] font-[500]"
                     >
                       {link.name}
                     </Link>
@@ -223,7 +223,7 @@ const Footer: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => window.openCookiePreferences?.()}
-                    className="hover:text-[#F58C23] hover:tracking-widest transition-all text-[16px] font-[500]"
+                    className="hover:text-[#F58C23] hover:tracking-widest transition-all text-[1rem] font-[500]"
                   >
                     Cookie Preferences
                   </button>
@@ -233,7 +233,7 @@ const Footer: React.FC = () => {
                       and the Colorado / Connecticut equivalents). Required to
                       be reachable from every page, which is why it lives here
                       rather than only inside the preferences modal. */}
-                  <SaleShareOptOut className="hover:text-[#F58C23] hover:tracking-widest transition-all text-[16px] font-[500] text-left" />
+                  <SaleShareOptOut className="hover:text-[#F58C23] hover:tracking-widest transition-all text-[1rem] font-[500] text-left" />
                 </li>
               </ul>
             </nav>
@@ -242,19 +242,19 @@ const Footer: React.FC = () => {
 
         {/* Column 3: Contact Us */}
         <div className="space-y-6 px-4 sm:px-0">
-          <h2 className="text-[28px] text-white">Contact Us</h2>
+          <h2 className="text-[1.75rem] text-white">Contact Us</h2>
 
           <div className="space-y-4 text-sm">
             <div className="flex items-start gap-3">
               <FiMail className="w-10 h-10 text-orange-500 flex-shrink-0 mt-0.5" />
               <div>
-                <p className="font-[500] text-[22px]">E-mail</p>
+                <p className="font-[500] text-[1.375rem]">E-mail</p>
                 {isPending('email') ? (
                   <PendingNote className={PENDING_NOTE_CLASS} />
                 ) : (
                   <a
                     href={mailtoHref()}
-                    className="font-[500] text-[15px] hover:text-cyan-400 transition-colors break-all aria-font"
+                    className="font-[500] text-[0.9375rem] hover:text-cyan-400 transition-colors break-all aria-font"
                   >
                     {siteConfig.contactEmail}
                   </a>
@@ -269,7 +269,7 @@ const Footer: React.FC = () => {
               <div className="flex items-start gap-3">
                 <FiPhone className="w-10 h-10 text-orange-500 flex-shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-[500] text-[22px]">Call Us Today</p>
+                  <p className="font-[500] text-[1.375rem]">Call Us Today</p>
                   <PendingNote className={PENDING_NOTE_CLASS} />
                 </div>
               </div>
@@ -278,10 +278,10 @@ const Footer: React.FC = () => {
               <div className="flex items-start gap-3">
                 <FiPhone className="w-10 h-10 text-orange-500 flex-shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-[500] text-[22px]">Call Us Today</p>
+                  <p className="font-[500] text-[1.375rem]">Call Us Today</p>
                   <a
                     href={`tel:${phone.tel}`}
-                    className="font-[500] text-[16px] hover:text-cyan-400 transition-colors aria-font"
+                    className="font-[500] text-[1rem] hover:text-cyan-400 transition-colors aria-font"
                   >
                     {phone.display}
                   </a>
@@ -294,7 +294,7 @@ const Footer: React.FC = () => {
               <div className="flex items-start gap-3">
                 <FiMapPin className="w-10 h-10 text-orange-500 flex-shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-[500] text-[22px]">Address</p>
+                  <p className="font-[500] text-[1.375rem]">Address</p>
                   <PendingNote className={PENDING_NOTE_CLASS} />
                 </div>
               </div>
@@ -310,8 +310,8 @@ const Footer: React.FC = () => {
               >
                 <FiMapPin className="w-10 h-10 text-orange-500 flex-shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-[500] text-[22px]">{address.label}</p>
-                  <p className="font-[500] text-[16px] aria-font">
+                  <p className="font-[500] text-[1.375rem]">{address.label}</p>
+                  <p className="font-[500] text-[1rem] aria-font">
                     {address.lines.map((line, i) => (
                       <React.Fragment key={i}>
                         {i > 0 && <br />}
@@ -329,7 +329,7 @@ const Footer: React.FC = () => {
 
             {isPending('social') && (
               <div className="pt-4">
-                <p className="font-[500] text-[22px]">Social Media</p>
+                <p className="font-[500] text-[1.375rem]">Social Media</p>
                 <PendingNote className={PENDING_NOTE_CLASS} />
               </div>
             )}
@@ -355,7 +355,7 @@ const Footer: React.FC = () => {
       </div>
 
       {/* Bottom Bar */}
-      <div className="mt-12 py-6 px-4 border-t border-gray-800 text-center text-[18px] font-[500] w-full aria-font">
+      <div className="mt-12 py-6 px-4 border-t border-gray-800 text-center text-[1.125rem] font-[500] w-full aria-font">
         <p>
           © {currentYear} All Rights Are Reserved by {siteConfig.name}
           {taxStatusLabel ? ` ${taxStatusLabel}` : ''}
