@@ -11,7 +11,6 @@ import {
 } from '@/lib/site.config'
 
 interface ExtendedIframeProps extends IframeHTMLAttributes<HTMLIFrameElement> {
-  allowpaymentrequest?: string
   allowtransparency?: string
 }
 
@@ -40,7 +39,12 @@ const Index = () => {
     style: donationFormStyle,
     src: embedUrl ?? undefined,
     loading: 'lazy',
-    allowpaymentrequest: '',
+    // Lets the form offer Apple Pay / Google Pay (Payment Request API).
+    // `allow="payment"` replaces the obsolete allowpaymentrequest attribute;
+    // public/_headers must also permit payment for www.zeffy.com, or the
+    // page-level Permissions-Policy still blocks it.
+    allow: 'payment',
+    referrerPolicy: 'strict-origin-when-cross-origin',
     allowtransparency: 'true',
   }
 

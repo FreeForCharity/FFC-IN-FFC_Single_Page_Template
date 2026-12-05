@@ -52,7 +52,6 @@ describe('Footer component', () => {
     const guidestarLink = screen.getByText(/GuideStar Profile/i)
     expect(guidestarLink).toBeInTheDocument()
   })
-
   ;(isPending('guidestar') ? it : it.skip)(
     'shows the GuideStar placeholder while GuideStar is pending',
     () => {

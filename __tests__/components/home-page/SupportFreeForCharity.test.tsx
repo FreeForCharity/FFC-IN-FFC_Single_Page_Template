@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import React from 'react'
 import { render, screen } from '@testing-library/react'
 import Support from '../../../src/components/home-page/SupportFreeForCharity'
@@ -45,6 +47,20 @@ describe('SupportFreeForCharity', () => {
     expect(container.querySelector('iframe')?.getAttribute('src')).toBe(
       siteConfig.integrations.zeffyDonationUrl
     )
+  })
+
+  // Modern Web Guidance (security): payment is delegated with allow="payment",
+  // not the obsolete allowpaymentrequest, and the page's Permissions-Policy
+  // must allow Zeffy too or the delegation is blocked.
+  it('delegates payment to the donation iframe the current way', () => {
+    asSupporterSite()
+    const { container } = render(<Support />)
+    const iframe = container.querySelector('iframe')
+    expect(iframe).toHaveAttribute('allow', 'payment')
+    expect(iframe).not.toHaveAttribute('allowpaymentrequest')
+    expect(iframe).toHaveAttribute('referrerpolicy', 'strict-origin-when-cross-origin')
+    const headers = readFileSync(join(__dirname, '..', '..', '..', 'public', '_headers'), 'utf8')
+    expect(headers).toMatch(/Permissions-Policy:[^\n]*payment=\(self "https:\/\/www\.zeffy\.com"\)/)
   })
 
   it("never embeds the supporting organization's form on a charity's site", () => {
