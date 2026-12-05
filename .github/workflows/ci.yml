@@ -1,6 +1,10 @@
 name: CI - Build and Test
 
 on:
+  # Lets "Test and Build" be a required check: a merge queue waits for it on
+  # the merge group before landing a PR. Added by FFC-Cloudflare-Automation
+  # workflow 756 ahead of requiring the check in the org-wide ruleset.
+  merge_group:
   # No `branches:` filter on `pull_request:`. GitHub matches that filter against
   # the BASE ref, so with `branches: ['main']` this workflow -- and every check
   # it supplies -- never ran on a PR stacked on another feature branch. The
