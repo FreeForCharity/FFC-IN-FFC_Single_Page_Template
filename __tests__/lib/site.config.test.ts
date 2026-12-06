@@ -408,3 +408,15 @@ describe('siteConfig.pending contract', () => {
     ])
   })
 })
+
+describe('parentOrg (never Free For Charity)', () => {
+  // FFC *supports* charity sites ("Supported by Free For Charity"); a charity
+  // site is not "a project of" FFC. parentOrg is only for a genuine fiscal
+  // sponsor, so a fork must never inherit FFC as its parent org.
+  // Refs FreeForCharity/FFC-Cloudflare-Automation#1895.
+  it('does not name Free For Charity as the parent org', () => {
+    const parent = siteConfig.parentOrg
+    expect(parent?.name ?? '').not.toMatch(/free\s*for\s*charity/i)
+    expect(parent?.url ?? '').not.toMatch(/freeforcharity\.org/i)
+  })
+})
