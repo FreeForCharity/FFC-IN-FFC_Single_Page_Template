@@ -320,11 +320,8 @@ export const siteConfig: SiteConfig = {
     legalContactEmail: 'clarkemoyer@freeforcharity.org',
     cookieContactEmail: 'clarkemoyer@freeforcharity.org',
   },
-  parentOrg: {
-    name: 'Free For Charity',
-    url: 'https://freeforcharity.org',
-    hubUrl: 'https://freeforcharity.org/hub/',
-  },
+  // No parentOrg: FFC *supports* this site (see supportedBy above); the site is
+  // not "a project of" FFC. Set parentOrg only for a genuine fiscal sponsor.
   taxStatusLabel: 'a US 501c3 Non Profit',
   sections: {
     showEndowment: true,

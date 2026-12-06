@@ -39,9 +39,9 @@ test.describe('Footer Copyright Notice', () => {
     // clause below, this is always rendered — it must never be skipped.
     await page.goto('/')
 
-    // On the template itself the supporting org and the parent org are both
-    // FFC, so this href can appear twice. The "Supported by" clause renders
-    // first (before the optional "A project of" clause) — assert on it.
+    // If a site also sets a parentOrg with the same href, the link can appear
+    // twice. The "Supported by" clause renders first (before the optional
+    // "A project of" clause) — assert on it.
     const attributionLink = page
       .locator(
         `footer p:has-text("${testConfig.copyright.searchText}") a[href="${testConfig.copyright.supportedByUrl}"]`
@@ -63,10 +63,9 @@ test.describe('Footer Copyright Notice', () => {
     // Navigate to the homepage
     await page.goto('/')
 
-    // Find the link within the copyright notice. On the template itself the
-    // parent org and the supporting org are both FFC, so the same href appears
-    // twice ("Supported by" first, then "A project of") — assert on the last
-    // match, which is the parent-org clause.
+    // Find the link within the copyright notice. If the parent org shares an
+    // href with the supporting org it appears twice ("Supported by" first,
+    // then "A project of") — assert on the last match, the parent-org clause.
     const copyrightLink = page
       .locator(
         `footer p:has-text("${testConfig.copyright.searchText}") a[href="${testConfig.copyright.linkUrl}"]`
