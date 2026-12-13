@@ -2,7 +2,7 @@ import React from 'react'
 import Image from 'next/image'
 import { assetPath } from '@/lib/assetPath'
 import { cardDescription, isSupportingOrgSite, siteConfig } from '@/lib/site.config'
-import { programsSectionVisible } from '@/lib/section-visibility'
+import { anyProgramsSectionVisible } from '@/lib/section-visibility'
 
 const CharityHeroBackground = () => {
   // The strapline is the supporting organization's own positioning; any other
@@ -51,7 +51,7 @@ const CharityHeroBackground = () => {
             >
               Donate
             </a>
-            {programsSectionVisible() && (
+            {anyProgramsSectionVisible() && (
               <a
                 href="#programs"
                 className="top-[442px] w-[173px] h-[54px] opacity-100 rounded-[27px] px-[32px] py-[18px] flex items-center justify-center gap-[10px] bg-[#FFFFFF] text-[#113563] text-[1.25rem] font-[400] leading-[100%] whitespace-nowrap lato-font"
