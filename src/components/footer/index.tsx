@@ -16,6 +16,7 @@ import {
   teamSectionVisible,
 } from '@/lib/section-visibility'
 import PendingNote from '@/components/ui/PendingNote'
+import { MANAGE_THIS_SITE_TEXT, manageThisSiteHref } from '@/lib/manage-this-site'
 
 // Footer-standard placeholder styling on the black footer background.
 const PENDING_NOTE_CLASS = 'text-[0.9375rem] text-gray-300'
@@ -36,6 +37,7 @@ const socialIconByLabel: Record<string, IconType> = {
 const Footer: React.FC = () => {
   const phone = publishedPhone()
   const currentYear = React.useMemo(() => new Date().getFullYear(), [])
+  const manageHref = manageThisSiteHref()
   const socialLinks = siteConfig.social.filter((s) => s.href.trim())
   const ein = siteConfig.ein.trim()
   const guidestarProfileUrl = siteConfig.guidestar.profileUrl.trim()
@@ -368,6 +370,21 @@ const Footer: React.FC = () => {
           >
             {siteConfig.supportedBy.name}
           </Link>
+          {manageHref && (
+            <>
+              {' | '}
+              {/* FFC footer standard: "Manage this site" goes to this site's own
+                  repository README, which explains how the charity's team edits
+                  the site. Keep it when customizing. */}
+              <a
+                href={manageHref}
+                rel="noopener"
+                className="underline text-[#2EA3F2] hover:text-[#2EA3F2] transition-colors"
+              >
+                {MANAGE_THIS_SITE_TEXT}
+              </a>
+            </>
+          )}
           {siteConfig.parentOrg && (
             <>
               {' | A project of '}
