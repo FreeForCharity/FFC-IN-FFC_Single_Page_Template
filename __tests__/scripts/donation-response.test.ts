@@ -16,7 +16,6 @@ describe('donation response classification', () => {
     expect(classifyDonationResponse(block)).toBe('automation-blocked')
   })
   it.each([
-    { ...block, provider: 'paypal' },
     { ...block, status: 404 },
     { ...block, server: 'nginx' },
     { ...block, body: 'Forbidden' },
@@ -40,7 +39,6 @@ describe('donation response classification', () => {
     { ...managed, mitigated: 'block' },
     { ...managed, server: 'nginx' },
     { ...managed, status: 404 },
-    { ...managed, provider: 'paypal' },
   ])('keeps anything short of the managed-challenge header a failure: %j', (response) => {
     expect(classifyDonationResponse(response)).toBe('unreachable')
   })
@@ -51,15 +49,31 @@ describe('donation response classification', () => {
     server: '',
     body: '<html lang="en"><head><title>paypal.com</title><script>var re=new RegExp(\'datadome=([^;]+)\')</script>',
   }
-  it("reports PayPal's DataDome challenge as unverified by automation", () => {
-    expect(classifyDonationResponse(dataDome)).toBe('automation-blocked')
+  // Shape measured 2026-12-14 (FFC-EX-veteranscarecharity.org): no `datadome` in
+  // the body any more, only the ddc.paypal.com loader.
+  const dataDome2026 = {
+    provider: 'paypal',
+    status: 403,
+    server: 'cloudflare',
+    body: "<html lang=\"en\"><head><title>paypal.com</title></head><body><p id=\"cmsg\">Please enable JS and disable any ad blocker</p><script>var dd={'rt':'c','host':'geo.ddc.paypal.com'}</script><script src=\"https://ct.ddc.paypal.com/c.js\"></script></body></html>",
+  }
+  it.each([
+    dataDome,
+    dataDome2026,
+    { ...dataDome, body: '<title>paypal.com</title>Forbidden' },
+    { ...dataDome, body: '' },
+    { ...block, provider: 'paypal' },
+    { ...managed, provider: 'paypal' },
+  ])('reports any PayPal 403 (a bot wall) as unverified by automation: %j', (response) => {
+    expect(classifyDonationResponse(response)).toBe('automation-blocked')
   })
   it.each([
     { ...dataDome, provider: 'zeffy' },
     { ...dataDome, status: 404 },
-    { ...dataDome, body: '<title>paypal.com</title>Forbidden' },
-    { ...dataDome, body: '<title>Error</title><script>datadome</script>' },
-  ])('keeps anything short of the exact PayPal challenge a failure: %j', (response) => {
+    { ...dataDome, status: 500 },
+    { ...dataDome, status: 0 },
+    { ...dataDome2026, provider: 'givebutter' },
+  ])('keeps every other PayPal failure, and non-PayPal 403s, a failure: %j', (response) => {
     expect(classifyDonationResponse(response)).toBe('unreachable')
   })
   it('accepts a successful provider response', () => {
