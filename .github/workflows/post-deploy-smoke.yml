@@ -620,13 +620,25 @@ jobs:
 
             // ----- Compliance probes (DOM inspection) -----
             // 1) Footer present: any <footer> or [role="contentinfo"] with non-trivial text.
+            //    Read EVERY footer, not only the first: faithful WordPress/Divi copies
+            //    carry the theme's own <footer> first and the FFC standard footer after
+            //    it. Each href is kept as written AND resolved to its path, so a
+            //    relative `privacy-policy/` matches the required `/privacy-policy`.
             const footer = await page.evaluate(() => {
-              const el = document.querySelector('footer, [role="contentinfo"]');
-              if (!el) return null;
+              const els = Array.from(document.querySelectorAll('footer, [role="contentinfo"]'));
+              if (els.length === 0) return null;
+              const hrefs = [];
+              for (const el of els) {
+                for (const a of el.querySelectorAll('a[href]')) {
+                  const raw = a.getAttribute('href') || '';
+                  hrefs.push(raw);
+                  try { const u = new URL(raw, location.href); if (u.origin === location.origin) hrefs.push(u.pathname); } catch (e) {}
+                }
+              }
               return {
-                tag: el.tagName.toLowerCase(),
-                text: (el.innerText || '').slice(0, 4000),
-                hrefs: Array.from(el.querySelectorAll('a[href]')).map(a => a.getAttribute('href') || ''),
+                tag: els.map(el => el.tagName.toLowerCase()).join(','),
+                text: els.map(el => el.innerText || '').join('\n').slice(0, 4000),
+                hrefs: Array.from(new Set(hrefs)),
               };
             }).catch(() => null);
 
