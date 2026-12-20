@@ -677,6 +677,7 @@ jobs:
               { name: 'gofundme', hosts: ['gofundme.com'] },
               { name: 'givebutter', hosts: ['givebutter.com'] },
               { name: 'donorbox', hosts: ['donorbox.org'] },
+              { name: 'givingfuel', hosts: ['givingfuel.com'] },
               { name: 'venmo', hosts: ['venmo.com'] },
             ];
             const donationSurfaces = await page.evaluate((providers) => {
