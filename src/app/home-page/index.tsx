@@ -10,12 +10,14 @@ import Testimonials from '@/components/home-page/Testimonials'
 import TheFreeForCharityTeam from '@/components/home-page/TheFreeForCharityTeam'
 import FrequentlyAskedQuestions from '@/components/home-page/FrequentlyAskedQuestions'
 import Events from '@/components/home-page/Events'
+import CharityPrograms from '@/components/home-page/Charity-Programs'
 
 const index = () => {
   return (
     <div>
       <Hero />
       <Mission />
+      <CharityPrograms />
       <Results2023 />
       <Testimonials />
       <VolunteerwithUs />

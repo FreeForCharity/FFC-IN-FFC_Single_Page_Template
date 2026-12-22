@@ -11,7 +11,7 @@ import { assetPath } from '@/lib/assetPath'
 import { siteConfig } from '@/lib/site.config'
 import {
   faqSectionVisible,
-  programsSectionVisible,
+  anyProgramsSectionVisible,
   teamSectionVisible,
 } from '@/lib/section-visibility'
 import { useScrolledPast } from '@/hooks/useScrolledPast'
@@ -58,7 +58,7 @@ const Header: React.FC = () => {
   // Built directly each render so it reflects the current config; the scroll-spy
   // uses the stable module-level SCROLL_SPY_SECTIONS instead.
   const menuItems: MenuItem[] = ALL_MENU_ITEMS.filter((item) => {
-    if (item.path === '/#programs') return programsSectionVisible()
+    if (item.path === '/#programs') return anyProgramsSectionVisible()
     if (item.path === '/#faq') return faqSectionVisible()
     if (item.path === '/#team') return teamSectionVisible()
     return true

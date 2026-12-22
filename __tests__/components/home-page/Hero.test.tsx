@@ -9,6 +9,11 @@ import {
   restoreSiteConfig,
 } from '../../helpers/site-identity'
 
+// These tests are about Free For Charity's own programs block. Pin the
+// charity's own list (src/data/programs.ts) empty so a site that fills it in
+// keeps these assertions true; Charity-Programs.test.tsx covers that section.
+jest.mock('@/data/programs', () => ({ programs: [], configuredPrograms: [] }))
+
 describe('Hero', () => {
   afterEach(restoreSiteConfig)
 
