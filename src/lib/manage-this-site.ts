@@ -1,9 +1,9 @@
 /**
- * "How to edit this site": the FFC footer link that tells a charity's team how to
+ * "Manage this site": the FFC footer link that tells a charity's team how to
  * change their website.
  *
  * The link goes to the site's own GitHub repository, at the README section
- * `## How to edit this site`, which points site owners (the charity's staff and
+ * `## Manage this site`, which points site owners (the charity's staff and
  * board) and site managers (volunteers) at the AI setup and training on
  * ffcadmin.org. Part of the FFC footer standard since 2026-12-13.
  *
@@ -12,8 +12,8 @@
  * local build without it renders no link rather than a wrong one.
  */
 
-export const MANAGE_THIS_SITE_ANCHOR = 'how-to-edit-this-site'
-export const MANAGE_THIS_SITE_TEXT = 'How to edit this site'
+export const MANAGE_THIS_SITE_ANCHOR = 'manage-this-site'
+export const MANAGE_THIS_SITE_TEXT = 'Manage this site'
 
 const OWNER_AND_REPO = /^[A-Za-z0-9-]{1,39}\/[A-Za-z0-9._-]{1,100}$/
 
