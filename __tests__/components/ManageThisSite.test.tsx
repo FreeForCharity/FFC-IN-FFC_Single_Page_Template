@@ -3,9 +3,9 @@ import { render, screen } from '@testing-library/react'
 import Footer from '../../src/components/footer'
 import { manageThisSiteHref } from '../../src/lib/manage-this-site'
 
-// The "Manage this site" footer link (FFC footer standard, 2026-12-13) goes
+// The "How to edit this site" footer link (FFC footer standard, 2026-12-13) goes
 // to the site's own repository README section.
-describe('Manage this site', () => {
+describe('How to edit this site', () => {
   const saved = process.env.NEXT_PUBLIC_GITHUB_REPOSITORY
   afterEach(() => {
     if (saved === undefined) delete process.env.NEXT_PUBLIC_GITHUB_REPOSITORY
@@ -14,7 +14,7 @@ describe('Manage this site', () => {
 
   it('builds the README anchor URL for owner/repo', () => {
     expect(manageThisSiteHref('FreeForCharity/FFC-EX-example.org')).toBe(
-      'https://github.com/FreeForCharity/FFC-EX-example.org#manage-this-site'
+      'https://github.com/FreeForCharity/FFC-EX-example.org#how-to-edit-this-site'
     )
   })
 
@@ -27,16 +27,16 @@ describe('Manage this site', () => {
   it('renders the footer link from the build repository', () => {
     process.env.NEXT_PUBLIC_GITHUB_REPOSITORY = 'FreeForCharity/FFC-EX-example.org'
     render(<Footer />)
-    const link = screen.getByRole('link', { name: 'Manage this site' })
+    const link = screen.getByRole('link', { name: 'How to edit this site' })
     expect(link).toHaveAttribute(
       'href',
-      'https://github.com/FreeForCharity/FFC-EX-example.org#manage-this-site'
+      'https://github.com/FreeForCharity/FFC-EX-example.org#how-to-edit-this-site'
     )
   })
 
   it('renders no link when the repository is unknown', () => {
     delete process.env.NEXT_PUBLIC_GITHUB_REPOSITORY
     render(<Footer />)
-    expect(screen.queryByRole('link', { name: 'Manage this site' })).toBeNull()
+    expect(screen.queryByRole('link', { name: 'How to edit this site' })).toBeNull()
   })
 })

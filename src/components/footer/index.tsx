@@ -373,7 +373,7 @@ const Footer: React.FC = () => {
           {manageHref && (
             <>
               {' | '}
-              {/* FFC footer standard: "Manage this site" goes to this site's own
+              {/* FFC footer standard: "How to edit this site" goes to this site's own
                   repository README, which explains how the charity's team edits
                   the site. Keep it when customizing. */}
               <a
