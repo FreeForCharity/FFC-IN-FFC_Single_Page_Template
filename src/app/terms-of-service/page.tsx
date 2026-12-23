@@ -229,8 +229,11 @@ export default function TermsOfService() {
           </h2>
           <p className="text-[0.875rem] text-[#666] pb-[10px] leading-[1.5rem] font-[500]">
             These Terms shall be governed by and construed in accordance with the laws of the United
-            States and the State of North Carolina, without regard to its conflict of law
-            principles.
+            States and{' '}
+            {siteConfig.governingState
+              ? `the ${siteConfig.governingState}`
+              : 'of the state where the organization is established'}
+            , without regard to its conflict of law principles.
           </p>
 
           {/* Changes to Terms */}

@@ -136,6 +136,13 @@ export type SiteConfig = {
   /** Physical office addresses shown in the footer contact column. */
   addresses: readonly SiteAddress[]
   /**
+   * The charity's own state, as its law is named on the Terms page: 'State of
+   * Ohio', 'Commonwealth of Pennsylvania'. Leave it empty until it is known:
+   * the page then says "the state where the organization is established"
+   * rather than naming a wrong one.
+   */
+  governingState: string
+  /**
    * Candid (GuideStar) transparency seal and profile links shown in the footer.
    * `sealUrl` is Candid's live seal widget for the charity's own Candid
    * organization id (the number in its app.candid.org profile link), so the
@@ -305,6 +312,7 @@ export const siteConfig: SiteConfig = {
         'https://www.google.com/maps/place/Free+For+Charity/@40.7768455,-77.8963305,17z/data=!3m1!4b1!4m6!3m5!1s0x89cea944b44a2e01:0x6fc2d6bf09e00a0f!8m2!3d40.7768415!4d-77.8937556!16s%2Fg%2F11vzvbl2d7?entry=ttu&g_ep=EgoyMDI1MTEyMy4xIKXMDSoASAFQAw%3D%3D',
     },
   ],
+  governingState: '',
   guidestar: {
     sealUrl: 'https://widgets.guidestar.org/prod/v1/pdp/transparency-seal/9326392/svg',
     profileUrl:
