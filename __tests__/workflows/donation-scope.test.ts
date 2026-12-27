@@ -42,6 +42,7 @@ interface RunResult {
   stderr: string
   scope: string | null
   source: string | null
+  page: string | null
 }
 
 /**
@@ -85,7 +86,7 @@ function run(config: string | null, scopeVar = ''): RunResult {
     const m = written.match(new RegExp(`^${key}=(.*)$`, 'm'))
     return m ? m[1] : null
   }
-  return { code, stdout, stderr, scope: read('scope'), source: read('source') }
+  return { code, stdout, stderr, scope: read('scope'), source: read('source'), page: read('page') }
 }
 
 describe('donation scope resolution — valid declarations', () => {
@@ -103,12 +104,15 @@ describe('donation scope resolution — valid declarations', () => {
     expect(r.source).toBe('undeclared')
   })
 
-  it.each(['charity', 'ffc-interim', 'none'])('accepts %s from the committed file', (scope) => {
-    const r = run(JSON.stringify({ donationScope: scope }))
-    expect(r.code).toBe(0)
-    expect(r.scope).toBe(scope)
-    expect(r.source).toBe('file')
-  })
+  it.each(['charity', 'ffc-interim', 'manual', 'none'])(
+    'accepts %s from the committed file',
+    (scope) => {
+      const r = run(JSON.stringify({ donationScope: scope }))
+      expect(r.code).toBe(0)
+      expect(r.scope).toBe(scope)
+      expect(r.source).toBe('file')
+    }
+  )
 
   it('lets the repo variable override the committed file', () => {
     const r = run(JSON.stringify({ donationScope: 'none' }), 'charity')
@@ -162,7 +166,7 @@ describe('donation scope resolution — invalid input', () => {
   it('rejects a donationScope outside the allowed set', () => {
     const r = run(JSON.stringify({ donationScope: 'sometimes' }))
     expect(r.code).toBe(1)
-    expect(r.stderr).toContain('is not one of charity|ffc-interim|none')
+    expect(r.stderr).toContain('is not one of charity|ffc-interim|manual|none')
   })
 
   // The divergence that started this: the JS path validated the file even
@@ -177,8 +181,27 @@ describe('donation scope resolution — invalid input', () => {
   it('still validates a bad file donationScope when the variable would override it', () => {
     const r = run(JSON.stringify({ donationScope: 'sometimes' }), 'none')
     expect(r.code).toBe(1)
-    expect(r.stderr).toContain('is not one of charity|ffc-interim|none')
+    expect(r.stderr).toContain('is not one of charity|ffc-interim|manual|none')
   })
+})
+
+describe('donation scope resolution — the page that says how to give', () => {
+  it('is /donate/ unless the file names another', () => {
+    expect(run('{"donationScope":"manual"}').page).toBe('/donate/')
+    expect(run('{"donationScope":"manual","donationPage":"/ways-to-give/"}').page).toBe(
+      '/ways-to-give/'
+    )
+  })
+
+  it.each(['https://example.org/', '//example.org/', 'donate', '/a b', '/x\nscope=none', 7])(
+    'refuses %j: it must be a path on this site',
+    (donationPage) => {
+      const r = run(JSON.stringify({ donationScope: 'manual', donationPage }))
+      expect(r.code).toBe(1)
+      expect(r.stderr).toContain('must be a path on this site')
+      expect(r.stderr.trim().split('\n')).toHaveLength(1)
+    }
+  )
 })
 
 describe('donation scope resolution — an unrecognised repo variable', () => {
