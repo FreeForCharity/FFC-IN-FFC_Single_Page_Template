@@ -39,8 +39,8 @@ interface Page {
   cookie?: boolean
   donations?: { provider: string; kind: string; url: string; probe?: string }[]
   body?: string
-  /** status by path; anything not listed answers 404 */
-  site?: Record<string, number>
+  /** status, or a page's HTML, by path; anything not listed answers 404 */
+  site?: Record<string, number | string>
 }
 
 const GOOD_FOOTER = ['/FFC-EX-example.org/privacy-policy/', '/FFC-EX-example.org/terms-of-service/']
@@ -69,9 +69,10 @@ function smoke(mode: 'default' | 'apex', page: Page, env: Record<string, string>
      const site = ${JSON.stringify(page.site ?? {})};
      global.fetch = async (u) => {
        const { host, pathname } = new URL(u);
-       const status = host === 'freeforcharity.github.io' ? (site[pathname] || 404) : 200;
+       const own = host === 'freeforcharity.github.io' ? (site[pathname] ?? 404) : 200;
+       const html = typeof own === 'string' ? own : '';
        console.log('ASKED ' + u);
-       return { status, headers: new Headers(), text: async () => '' };
+       return { status: html ? 200 : own, headers: new Headers(), text: async () => html };
      };
      const page = {
        setDefaultTimeout() {}, waitForTimeout: async () => {}, screenshot: async () => {},
@@ -127,6 +128,13 @@ describe('a preview says what would fail once the domain moves', () => {
     expect(r.summary).toBe('')
   })
 
+  it('treats a staging address as a preview, and nothing else that starts like one', () => {
+    const r = smoke('apex', bare, { URL: 'https://staging.example.org/' })
+    expect(r.code).toBe(0)
+    expect(r.out).toContain('::warning::Before the switch: Footer missing')
+    expect(smoke('apex', bare, { URL: 'https://stagingplays.example.org/' }).code).toBe(1)
+  })
+
   it('names a missing footer without breaking the summary', () => {
     const r = smoke('default', { footer: null, donations: [zeffy] })
     expect(r.code).toBe(0)
@@ -171,6 +179,66 @@ describe('gifts that come in a way the test cannot follow', () => {
     expect(r.out).toContain(
       'answers 404: https://freeforcharity.github.io/FFC-EX-example.org/give/'
     )
+  })
+})
+
+describe('a page counts as a way to give only when a gift can be made there', () => {
+  const at = (path: string) => `/FFC-EX-example.org${path}`
+  const sitemap = (...paths: string[]) =>
+    paths.map((p) => `<loc>https://freeforcharity.github.io${at(p)}</loc>`).join('')
+  const run = (path: string, html: string) =>
+    smoke('default', { site: { [at('/sitemap.xml')]: sitemap(path), [at(path)]: html } })
+  const NONE = 'No donation capability detected'
+
+  it('does not count a cookie policy that links Zeffy help', () => {
+    const r = run(
+      '/cookie-policy/',
+      '<a href="https://support.zeffy.com/legal-data-privacy-security">Zeffy</a>'
+    )
+    expect(r.out).toContain(NONE)
+  })
+
+  it('does not count the connection hints and security header in the page head', () => {
+    const r = run(
+      '/about/',
+      `<meta content="frame-src https://www.zeffy.com; form-action https://www.paypal.com/donate" />
+       <link rel="preconnect" href="https://www.zeffy.com/x" /><p>About us</p>`
+    )
+    expect(r.out).toContain(NONE)
+  })
+
+  it.each([
+    ['its home page', 'https://givebutter.com/'],
+    ['its privacy page', 'https://www.paypal.com/us/legalhub/privacy-full'],
+  ])('does not count a link to a provider that is only %s', (_what, href) => {
+    expect(run('/donate/', `<a href="${href}">Give</a>`).out).toContain(NONE)
+  })
+
+  it('looks at the donate page first on a site with many pages', () => {
+    const posts = Array.from({ length: 60 }, (_, i) => `/post-${i}/`)
+    const r = smoke('default', {
+      site: {
+        [at('/sitemap.xml')]: sitemap(...posts, '/donate/'),
+        [at('/donate/')]: '<a href="https://donorbox.org/our-campaign">Give</a>',
+      },
+    })
+    expect(r.out).not.toContain(NONE)
+  })
+
+  it('treats the same addresses on the home page the same way', () => {
+    const url = 'https://support.zeffy.com/legal-data-privacy-security'
+    const r = smoke('default', { donations: [{ provider: 'zeffy', kind: 'link', url }] })
+    expect(r.out).toContain(NONE)
+  })
+
+  it.each([
+    ['a link', '<a href="https://www.paypal.com/donate/?hosted_button_id=X&amp;y=1">Give</a>'],
+    ['an embed', '<p><iframe src="https://donorbox.org/our-campaign"></iframe></p>'],
+    ['a form', '<form action="https://www.paypal.com/cgi-bin/webscr"></form>'],
+    ['a pop-up button', '<button zeffy-form-link="https://www.zeffy.com/embed/x">Give</button>'],
+    ['a cause named legal aid', '<a href="https://www.zeffy.com/en-US/x/legal-aid">Give</a>'],
+  ])('counts %s on another page', (_what, html) => {
+    expect(run('/donate/', html).out).not.toContain(NONE)
   })
 })
 

@@ -610,7 +610,8 @@ jobs:
             // Preview = no custom domain yet. The rules a live site must pass are
             // checked here as warnings. Skipping them meant that a site first heard
             // of them after its domain had moved (Dec 23-26 2026: 9 of 26 switches).
-            const preview = String(process.env.SMOKE_MODE || '') === 'default';
+            // A staging.<domain> address is the same thing under a nicer name.
+            const preview = String(process.env.SMOKE_MODE || '') === 'default' || /^https?:\/\/staging\./i.test(url);
             // Each comma-separated entry may list '|'-separated alternatives
             // (the footer standard moved /tos -> /terms-of-service; accept both).
             const requiredLinks = (process.env.SMOKE_REQUIRED_FOOTER_LINKS || '/privacy-policy,/terms-of-service|/tos')
@@ -701,7 +702,19 @@ jobs:
               { name: 'givingfuel', hosts: ['givingfuel.com'] },
               { name: 'venmo', hosts: ['venmo.com'] },
             ];
-            const donationSurfaces = await page.evaluate((providers) => {
+            // A provider's address counts only where a gift can be made. Its help and
+            // privacy pages, and its bare home page, take none: the cookie policy every
+            // site ships links support.zeffy.com, and that alone passed 33 previews that
+            // had no way to give (Dec 26 2026).
+            const takesGifts = (u) => {
+              try {
+                const x = new URL(u, url);
+                if (/^(support|help|developer)\./.test(x.hostname)) return false;
+                if (x.pathname === '/' && !x.search) return false;
+                return !/\/(legalhub|legal|privacy|privacy-full|privacy-policy|terms|terms-of-service|cookie-policy)(\/|$)/i.test(x.pathname);
+              } catch (e) { return true; }
+            };
+            const donationSurfaces = (await page.evaluate((providers) => {
               const out = [];
               const provOf = (u) => {
                 for (const p of providers) if (p.hosts.some(h => (u || '').includes(h))) return p.name;
@@ -730,12 +743,13 @@ jobs:
                 out.push({ provider: p, kind: 'form', url: fm.getAttribute('action'), probe });
               }
               return out;
-            }, PROVIDERS).catch(() => []);
+            }, PROVIDERS).catch(() => [])).filter(s => takesGifts(s.url));
             // Donation surfaces often live on subpages (/membership, /donate)
             // rather than the homepage (first case: MCHS's PayPal membership
             // page). When the homepage shows nothing, sweep the sitemap routes'
-            // served HTML (bounded) for provider hosts — presence anywhere on
-            // the site counts.
+            // served HTML (bounded) for provider hosts — a link, form or embed
+            // anywhere on the site counts. <link> and <meta> do not: the
+            // layout preconnects to Zeffy on every page.
             const sitewideProviders = new Set(donationSurfaces.map(s => s.provider));
             if (donationSurfaces.length === 0) {
               try {
@@ -748,14 +762,21 @@ jobs:
                   const sm = await (await fetch(base + '/sitemap.xml')).text();
                   routes = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)]
                     .map(m => new URL(m[1]).pathname)
-                    .map(p => (folder && p.startsWith(folder + '/') ? p.slice(folder.length) : p)).slice(0, 40);
+                    .map(p => (folder && p.startsWith(folder + '/') ? p.slice(folder.length) : p));
+                  // Forty routes at most, those named for giving first: a large
+                  // site lists its donate page long after its fortieth.
+                  const giving = (p) => /donat|giv(e|ing)|support|member|contribut/i.test(p);
+                  routes = [...routes.filter(giving), ...routes.filter(p => !giving(p))].slice(0, 40);
                 } catch { /* no sitemap */ }
                 if (routes.length === 0) routes = ['/donate/', '/donations/', '/membership/', '/support/', '/give/'];
                 for (const path of routes) {
                   try {
                     const html = await (await fetch(base + path)).text();
+                    const addresses = (html.match(/<(?!link\b|meta\b)[a-z][^<>]*>/gi) || [])
+                      .flatMap(tag => tag.match(/(?:https?:)?\/\/[^\s"'<>]+/gi) || [])
+                      .map(u => u.replace(/&amp;/g, '&')).filter(takesGifts);
                     for (const p of PROVIDERS) {
-                      if (p.hosts.some(h => html.includes(h))) {
+                      if (addresses.some(u => p.hosts.some(h => u.includes(h)))) {
                         sitewideProviders.add(p.name);
                         donationSurfaces.push({ provider: p.name, kind: 'page', url: base + path });
                       }
