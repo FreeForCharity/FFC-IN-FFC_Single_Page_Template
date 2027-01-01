@@ -18,7 +18,7 @@
 # `Contact: mailto:<address>` once the charity supplies one.
 
 Contact: mailto:clarkemoyer@freeforcharity.org
-Expires: 2027-01-01T00:00:00.000Z
+Expires: 2027-12-31T00:00:00.000Z
 Preferred-Languages: en
 Canonical: https://freeforcharity.github.io/FFC-IN-FFC_Single_Page_Template/.well-known/security.txt
 Canonical: https://freeforcharity.github.io/FFC-IN-FFC_Single_Page_Template/security.txt
