@@ -64,6 +64,36 @@ test.describe('Image Loading', () => {
     }
   })
 
+  test('no picture shows square corners inside a round frame', async ({ page }) => {
+    await page.goto('/')
+    // A picture in a circular frame must be clipped to a circle itself. The
+    // neutral hero placeholder was once a solid square, and sat in its round
+    // white frame like a tile on live charity sites.
+    const unclipped = await page.evaluate(() => {
+      const isCircle = (el: Element) => {
+        const { width, height } = el.getBoundingClientRect()
+        if (width < 80 || Math.abs(width - height) > 2) return false
+        const radius = getComputedStyle(el).borderTopLeftRadius
+        const px = radius.endsWith('%') ? (parseFloat(radius) / 100) * width : parseFloat(radius)
+        return px >= width / 2 - 1
+      }
+      return Array.from(document.images)
+        .filter((img) => {
+          let framed = false
+          let clipped = isCircle(img)
+          let el = img.parentElement
+          for (let depth = 0; el && depth < 4; depth += 1, el = el.parentElement) {
+            if (!isCircle(el)) continue
+            framed = true
+            if (getComputedStyle(el).overflowX !== 'visible') clipped = true
+          }
+          return framed && !clipped
+        })
+        .map((img) => img.currentSrc || img.src)
+    })
+    expect(unclipped).toEqual([])
+  })
+
   // Temporarily disabled: This test checks natural dimensions which don't work reliably in CI
   // The test passes locally but fails on GitHub Actions
   // TODO: Investigate why naturalWidth/naturalHeight return 0 in CI despite image being visible

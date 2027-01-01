@@ -30,6 +30,12 @@ describe('Hero', () => {
     expect(container.querySelector('#hero')).not.toBeNull()
   })
 
+  it('clips the hero picture to its round frame, so a square file never shows corners', () => {
+    render(<Hero />)
+    const picture = screen.getByAltText('Hero image')
+    expect(picture.parentElement).toHaveClass('rounded-full', 'overflow-hidden')
+  })
+
   it("keeps the supporting organization's strapline and Programs link on its own site", () => {
     asSupporterSite()
     render(<Hero />)

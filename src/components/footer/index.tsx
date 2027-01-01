@@ -43,6 +43,15 @@ const Footer: React.FC = () => {
   const guidestarProfileUrl = siteConfig.guidestar.profileUrl.trim()
   const guidestarSealUrl = siteConfig.guidestar.sealUrl.trim()
   const guidestarDirectUrl = siteConfig.guidestar.directProfileUrl.trim()
+  // Anything shown under "Endorsements": a Candid seal or profile, the labelled
+  // slot for a pending profile, or the IRS record. With none of them, the
+  // column is about the organization instead of a heading with nothing under it.
+  const hasEndorsement = Boolean(
+    (guidestarProfileUrl && guidestarSealUrl) ||
+    guidestarDirectUrl ||
+    isPending('guidestar') ||
+    irsStatusHref()
+  )
   // Trim so whitespace-only config behaves like empty (link/clause self-hides).
   const taxStatusLabel = siteConfig.taxStatusLabel.trim()
   // Same predicate the Events section uses to self-hide, so the quick-link
@@ -51,11 +60,16 @@ const Footer: React.FC = () => {
   return (
     <footer className="bg-black text-white">
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 py-12 px-4 md:px-6 lg:px-8">
-        {/* Column 1: Endorsements */}
+        {/* Column 1: Endorsements, or the charity's mission until it has one */}
         <div className="space-y-6 px-4 sm:px-0">
-          <h2 className="text-[1.75rem] text-white">Endorsements</h2>
+          <h2 className="text-[1.75rem] text-white">
+            {hasEndorsement ? 'Endorsements' : 'Our Organization'}
+          </h2>
 
           <div className="space-y-4">
+            {!hasEndorsement && siteConfig.mission.trim() && (
+              <p className="text-[1rem] leading-[150%] lato-font">{siteConfig.mission}</p>
+            )}
             {/* The seal and the direct link are transparency claims. The seal
                 renders only when both its widget URL and the profile link are
                 configured, the direct link only when its own URL is, so a

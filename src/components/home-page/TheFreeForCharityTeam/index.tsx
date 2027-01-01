@@ -35,7 +35,7 @@ const index = () => {
 
   return (
     <div id="team" className="py-[50px]">
-      <h2 className="font-[400] text-[2.5rem] lg:text-[3rem]  tracking-[0] text-center mx-auto mb-[50px] faustina-font">
+      <h2 className="w-[90%] max-w-[1280px] font-[400] text-[2.5rem] lg:text-[3rem] leading-[120%] tracking-[0] text-center mx-auto mb-[50px] faustina-font">
         {teamHeading(siteConfig.name)}
       </h2>
 
@@ -54,14 +54,17 @@ const index = () => {
           ))}
         </div>
         {bottomRow.length > 0 && (
-          <div className="grid grid-cols-1 md:grid-cols-2 items-center justify-center mt-[40px] gap-[30px]">
+          // Wraps and centers, so a last row of one or two people sits in the
+          // middle of the page instead of to one side.
+          <div className="flex flex-wrap items-start justify-center mt-[40px] gap-[30px]">
             {bottomRow.map((member) => (
-              <TeamMemberCard
-                key={member.name}
-                name={member.name}
-                role={member.role}
-                linkedinUrl={member.linkedinUrl}
-              />
+              <div key={member.name} className="w-full md:w-[388px]">
+                <TeamMemberCard
+                  name={member.name}
+                  role={member.role}
+                  linkedinUrl={member.linkedinUrl}
+                />
+              </div>
             ))}
           </div>
         )}

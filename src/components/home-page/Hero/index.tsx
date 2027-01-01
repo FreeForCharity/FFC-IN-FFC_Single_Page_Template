@@ -62,14 +62,16 @@ const CharityHeroBackground = () => {
           </div>
         </div>
 
-        {/* Fixed right side image section */}
+        {/* Fixed right side image section. The frame is a circle, so the picture
+            inside it is always clipped to one: a square image can never show
+            its corners here, whatever file is put in its place. */}
         <div className="relative w-full max-w-[445px] aspect-square bg-white rounded-full p-12 flex items-center justify-center">
-          <div className="relative w-full h-full">
+          <div className="relative w-full h-full rounded-full overflow-hidden">
             <Image
               src={assetPath('/Images/figma-hero-img.webp')}
               alt="Hero image"
               fill
-              className="object-contain"
+              className="object-cover"
               priority
               sizes="(max-width: 1024px) 100vw, 445px"
             />

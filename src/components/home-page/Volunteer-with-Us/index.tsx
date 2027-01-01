@@ -14,9 +14,9 @@ const index = () => {
           Volunteer with Us
         </h2>
         <p className="mb-[13px] w-[85%] mx-auto font-[500] text-[1.25rem] leading-[1.875rem] text-center text-white lato-font">
-          Your time and skills can create a lasting impact. Whether youre assisting with outreach,
-          providing technical expertise, or supporting our programs, your contributions are
-          invaluable to our mission.
+          Your time and skills can create a lasting impact. Whether you&apos;re assisting with
+          outreach, providing technical expertise, or supporting our programs, your contributions
+          are invaluable to our mission.
         </p>
         {/* The email fallback needs an address to write to: with no volunteer
             URL and no contact email (e.g. both pending) there is no link. */}
@@ -31,6 +31,12 @@ const index = () => {
             Volunteer
           </a>
         )}
+        {/* Say what the button does when it opens the visitor's email app. */}
+        {hasLink && /^mailto:/i.test(href) && (
+          <p className="mt-[16px] text-center text-[1.125rem] text-white lato-font">
+            This button opens an email to us.
+          </p>
+        )}
         {/* The charity's volunteer page is still to come: say so, as plain
             text, next to the email fallback (see PendingField). */}
         {isPending('volunteerUrl') && (
@@ -39,10 +45,10 @@ const index = () => {
 
         <Image
           src={assetPath('/Images/Volunteer-with-Us.webp')}
-          alt="Volunteer-with-Us"
+          alt=""
           width={1083}
           height={607}
-          className="mx-auto mt-[40px]"
+          className="mx-auto mt-[40px] rounded-[20px]"
           loading="lazy"
         ></Image>
       </div>

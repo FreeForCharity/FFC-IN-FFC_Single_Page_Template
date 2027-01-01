@@ -68,9 +68,9 @@ const Index = () => {
               <div className="relative w-full max-w-[400px] aspect-[578/386]">
                 <Image
                   src={assetPath('/Images/support-free-for-charity.webp')}
-                  alt="support free for charity image"
+                  alt=""
                   fill
-                  className="object-contain scale-x-[-1]"
+                  className="object-contain scale-x-[-1] rounded-[20px]"
                   loading="lazy"
                 />
               </div>
