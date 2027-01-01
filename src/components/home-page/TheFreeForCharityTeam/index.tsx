@@ -58,7 +58,7 @@ const index = () => {
           // middle of the page instead of to one side.
           <div className="flex flex-wrap items-start justify-center mt-[40px] gap-[30px]">
             {bottomRow.map((member) => (
-              <div key={member.name} className="w-full md:w-[388px]">
+              <div key={member.name} className="w-full max-w-[388px] md:w-[calc(50%-15px)]">
                 <TeamMemberCard
                   name={member.name}
                   role={member.role}
