@@ -66,10 +66,11 @@ test.describe('Image Loading', () => {
 
   test('no picture shows square corners inside a round frame', async ({ page }) => {
     await page.goto('/')
-    // A picture in a circular frame must be clipped to a circle itself. The
-    // neutral hero placeholder was once a solid square, and sat in its round
-    // white frame like a tile on live charity sites.
-    const unclipped = await page.evaluate(() => {
+    // A picture in a circular frame must be clipped to a circle, or be small
+    // enough to sit inside it (an icon on a round badge). The neutral hero
+    // placeholder was once a solid square whose corners reached past its round
+    // white frame on live charity sites.
+    const showingCorners = await page.evaluate(() => {
       const isCircle = (el: Element) => {
         const { width, height } = el.getBoundingClientRect()
         if (width < 80 || Math.abs(width - height) > 2) return false
@@ -77,21 +78,30 @@ test.describe('Image Loading', () => {
         const px = radius.endsWith('%') ? (parseFloat(radius) / 100) * width : parseFloat(radius)
         return px >= width / 2 - 1
       }
+      const reachesOutside = (img: Element, frame: Element) => {
+        const i = img.getBoundingClientRect()
+        const f = frame.getBoundingClientRect()
+        const cx = f.left + f.width / 2
+        const cy = f.top + f.height / 2
+        return [i.left, i.right].some((x) =>
+          [i.top, i.bottom].some((y) => Math.hypot(x - cx, y - cy) > f.width / 2 + 1)
+        )
+      }
       return Array.from(document.images)
         .filter((img) => {
-          let framed = false
           let clipped = isCircle(img)
+          let outside = false
           let el = img.parentElement
           for (let depth = 0; el && depth < 4; depth += 1, el = el.parentElement) {
             if (!isCircle(el)) continue
-            framed = true
             if (getComputedStyle(el).overflowX !== 'visible') clipped = true
+            if (reachesOutside(img, el)) outside = true
           }
-          return framed && !clipped
+          return outside && !clipped
         })
         .map((img) => img.currentSrc || img.src)
     })
-    expect(unclipped).toEqual([])
+    expect(showingCorners).toEqual([])
   })
 
   // Temporarily disabled: This test checks natural dimensions which don't work reliably in CI
