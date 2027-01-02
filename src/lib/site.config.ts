@@ -25,6 +25,15 @@ export type SiteAddress = {
   mapUrl: string
 }
 
+export type SiteContactForm = {
+  /** Shows the form. `false` hides it and every link to it. */
+  show: boolean
+  /** Heading that says what the form is for. */
+  title: string
+  /** Reasons to write. The visitor picks one and it becomes the email's subject. */
+  reasons: readonly string[]
+}
+
 /**
  * A footer-standard field the charity has not supplied yet. Listing a field in
  * `siteConfig.pending` renders a visible "awaiting information" placeholder in
@@ -103,6 +112,13 @@ export type SiteConfig = {
    * Keep them in sync manually when you change either.
    */
   contactEmail: string
+  /**
+   * Contact form that opens an email to `contactEmail` in the visitor's own
+   * email app. It sends nothing to a server. A form needs a purpose, so it
+   * renders only with `show`, a `title` and at least one reason. Omit it for no
+   * form.
+   */
+  contactForm?: SiteContactForm
   /** SEO keywords used in the root layout metadata. */
   keywords: readonly string[]
   /** Default theme color (used by manifest and meta tag). */
@@ -277,6 +293,11 @@ export const siteConfig: SiteConfig = {
   url: 'https://freeforcharity.github.io',
   twitterHandle: '@freeforcharity',
   contactEmail: 'clarkemoyer@freeforcharity.org',
+  contactForm: {
+    show: true,
+    title: 'Send us an email',
+    reasons: ['Ask about our programs', 'Offer to help', 'Ask about a donation', 'Something else'],
+  },
   keywords: [
     'nonprofit',
     'charity',
@@ -428,6 +449,12 @@ export function legalContact(kind: 'default' | 'cookie' = 'default'): {
     if (email?.trim()) return { name: s.legalContactName?.trim() || null, email: email.trim() }
   }
   return { name: null, email: siteConfig.contactEmail.trim() }
+}
+
+/** The contact form's reasons to write: no blanks, no repeats. */
+export function contactFormReasons(): string[] {
+  const reasons = (siteConfig.contactForm?.reasons ?? []).map((reason) => reason.trim())
+  return [...new Set(reasons.filter(Boolean))]
 }
 
 /** True when `field` is listed in `siteConfig.pending`. */

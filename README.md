@@ -349,7 +349,7 @@ The site is live and fully functional with the following features:
 - 6 placeholder links remain in non-critical locations:
   - 2 program application CTAs in "Ready to Get Started Now?" section (501c3 and Pre-501c3 onboarding links)
   - 4 informational links in onboarding documentation (domain management and contact references)
-- Contact sections are informational only (no form submission backend)
+- The contact form has no submission backend by design: it opens an email in the visitor's own email app
 
 ## Overview
 
@@ -374,6 +374,7 @@ The main page (`/`) is a single-page application composed of scrollable sections
 - Programs overview
 - Frequently Asked Questions
 - Team section
+- Contact form, which opens an email to the charity in the visitor's own email app
 
 **Legal & Policy Pages (6 Separate Routes):**
 

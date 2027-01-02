@@ -23,6 +23,7 @@ charity's name, URL, contact email, social links, etc.
 | `url`                         | `metadataBase`, sitemap entries, robots `Sitemap:` line                                                                                                                                                                                                                                                                                                         |
 | `twitterHandle`               | Twitter card `site` attribute (the leading `@` is added automatically)                                                                                                                                                                                                                                                                                          |
 | `contactEmail`                | Footer e-mail link. `security.txt` has its own `Contact:` line — keep them in sync.                                                                                                                                                                                                                                                                             |
+| `contactForm`                 | Contact form at the end of the home page, and its nav links (see below). `show`, `title` and `reasons`; the address is `contactEmail`                                                                                                                                                                                                                           |
 | `keywords`                    | `<meta keywords>`                                                                                                                                                                                                                                                                                                                                               |
 | `themeColor`                  | Web manifest `theme_color` and `background_color`                                                                                                                                                                                                                                                                                                               |
 | `vulnerabilityDisclosurePath` | 404 page CTA, error page disclosure link                                                                                                                                                                                                                                                                                                                        |
@@ -35,6 +36,26 @@ charity's name, URL, contact email, social links, etc.
 | `pending`                     | Footer-standard fields still awaiting the charity — each shows "Awaiting information from the charity" in its slot (see below). Omit when nothing is pending                                                                                                                                                                                                    |
 | `parentOrg`                   | Footer "a project of" parent-org clause (omit for a standalone charity)                                                                                                                                                                                                                                                                                         |
 | `integrations`                | Zeffy donation embed, Idealist profile, Events Facebook page URL, Microsoft Forms URL                                                                                                                                                                                                                                                                           |
+
+### The contact form — `contactForm`
+
+The form opens an email to `contactEmail` in the visitor's own email app, and
+the visitor presses send there. No server receives it and nothing is stored, so
+there is no form service to set up. A form needs a purpose: give it a `title`
+and the `reasons` people write to your charity. The reason the visitor picks
+becomes the subject of the email.
+
+```ts
+// src/lib/site.config.ts
+contactForm: {
+  show: true,
+  title: 'Send us an email',
+  reasons: ['Ask about our programs', 'Offer to help', 'Something else'],
+},
+```
+
+Set `show: false` for no form. It also hides, with its links in the header and
+footer, when it has no title, no reasons or no email address to write to.
 
 ### Fields still awaiting the charity — `pending`
 
@@ -59,7 +80,7 @@ JSON-LD structured data. Components check a field with `isPending(field)`.
 
 | `PendingField` | Empty value while pending                                          | Where the placeholder shows                                    |
 | -------------- | ------------------------------------------------------------------ | -------------------------------------------------------------- |
-| `email`        | `contactEmail: ''`                                                 | Footer E-mail; policy-page contact emails                      |
+| `email`        | `contactEmail: ''`                                                 | Footer E-mail; policy-page contact emails; contact form        |
 | `phone`        | `phone: { display: '', tel: '' }`                                  | Footer "Call Us Today"                                         |
 | `address`      | `addresses: []`                                                    | Footer Address; policy-page contact Location (city/state)      |
 | `ein`          | `ein: ''`                                                          | Footer EIN line, Donation Policy EIN clause                    |

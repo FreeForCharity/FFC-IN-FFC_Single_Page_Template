@@ -1,4 +1,4 @@
-import { isPending, isSupportingOrgSite, siteConfig } from '@/lib/site.config'
+import { contactFormReasons, isPending, isSupportingOrgSite, siteConfig } from '@/lib/site.config'
 import { configuredTeam } from '@/data/team'
 import { configuredPrograms } from '@/data/programs'
 import { results } from '@/data/results'
@@ -56,6 +56,18 @@ export function faqSectionVisible(): boolean {
  */
 export function teamSectionVisible(): boolean {
   return configuredTeam.length > 0 || isPending('team')
+}
+
+/**
+ * The contact form and its #contact nav links: shown when `contactForm` is
+ * switched on with a title and at least one reason, and there is an address to
+ * write to, or one is still awaiting the charity (the section then shows the
+ * placeholder instead of the form — see `PendingField`).
+ */
+export function contactFormSectionVisible(): boolean {
+  const form = siteConfig.contactForm
+  if (!form?.show || !form.title.trim() || contactFormReasons().length === 0) return false
+  return siteConfig.contactEmail.trim() !== '' || isPending('email')
 }
 
 /**

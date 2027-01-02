@@ -105,6 +105,25 @@ describe('nav links respect section visibility', () => {
     expect(screen.queryAllByText('Events')).toHaveLength(0)
   })
 
+  it('Header and Footer link to the contact form only where it renders', () => {
+    const contactForm = { show: true, title: 'Send us an email', reasons: ['Offer to help'] }
+    const contactLinks = () => {
+      const { container, unmount } = render(
+        <>
+          <Header />
+          <Footer />
+        </>
+      )
+      const count = container.querySelectorAll('a[href="/#contact"]').length
+      unmount()
+      return count
+    }
+    asCharitySite({ contactForm })
+    expect(contactLinks()).toBe(2)
+    asCharitySite({ contactForm: { ...contactForm, show: false } })
+    expect(contactLinks()).toBe(0)
+  })
+
   it('Footer drops Events when no sources are configured even if the flag is on', () => {
     // The template default: flag on, no EVENTS_* sources wired up, and the
     // committed snapshot empty — the section self-hides, so the quick-link
