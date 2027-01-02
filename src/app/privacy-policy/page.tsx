@@ -115,7 +115,7 @@ export default function PrivacyPolicy() {
                 rel="noopener noreferrer"
                 className="text-[#0062CC] underline"
               >
-                https://privacy.microsoft.com/
+                Microsoft Privacy Statement
               </a>
             </li>
           </ul>
