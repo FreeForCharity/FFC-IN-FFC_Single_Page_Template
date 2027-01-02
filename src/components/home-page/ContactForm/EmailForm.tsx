@@ -74,7 +74,7 @@ export default function EmailForm({ address, reasons }: EmailFormProps) {
   const copyMessage = async () => {
     try {
       await navigator.clipboard.writeText(emailText(answers))
-      setCopyResult('Copied. Paste it into a new email.')
+      setCopyResult('Copied. Now paste it into your email.')
     } catch {
       setCopyResult('Copying did not work. Select your message above and copy it from there.')
     }
