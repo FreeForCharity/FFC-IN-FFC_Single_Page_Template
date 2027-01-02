@@ -170,7 +170,7 @@ export default function CookiePolicy() {
                 rel="noopener noreferrer"
                 className="text-blue-600 underline"
               >
-                https://privacy.microsoft.com/
+                Microsoft Privacy Statement
               </a>
             </p>
             <p className="text-xs mt-1 text-gray-600">
@@ -181,7 +181,7 @@ export default function CookiePolicy() {
                 rel="noopener noreferrer"
                 className="text-blue-600 underline"
               >
-                https://legal.hubspot.com/privacy-policy
+                HubSpot Privacy Policy
               </a>
             </p>
           </div>
@@ -224,7 +224,7 @@ export default function CookiePolicy() {
                 rel="noopener noreferrer"
                 className="text-blue-600 underline"
               >
-                https://support.zeffy.com/legal-data-privacy-security
+                Zeffy Legal, Data Privacy &amp; Security
               </a>
             </p>
           </div>
@@ -321,7 +321,7 @@ export default function CookiePolicy() {
                 rel="noopener noreferrer"
                 className="text-blue-600 underline"
               >
-                https://policies.google.com/privacy
+                Google Privacy Policy
               </a>
             </p>
           </div>
@@ -370,7 +370,7 @@ export default function CookiePolicy() {
                 rel="noopener noreferrer"
                 className="text-blue-600 underline"
               >
-                https://privacy.microsoft.com/privacystatement
+                Microsoft Privacy Statement
               </a>
             </p>
           </div>
@@ -429,7 +429,7 @@ export default function CookiePolicy() {
                 rel="noopener noreferrer"
                 className="text-blue-600 underline"
               >
-                https://www.facebook.com/privacy/policy/
+                Meta Privacy Policy
               </a>
             </p>
           </div>
