@@ -349,7 +349,20 @@ _Note: Add more team members or use fewer by adding/removing JSON files in `src/
 
 ---
 
-## 13. FOOTER SECTION
+## 13. CONTACT FORM SECTION
+
+A short form that opens an email to your charity in the visitor's own email app.
+
+| Section | Variable            | Current Free For Charity Content                                                    | Your Content                                                 |
+| ------- | ------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| Contact | Form Title          | "Send us an email"                                                                  | _(What the form is for)_                                     |
+| Contact | Reasons for Writing | "Ask about our programs", "Offer to help", "Ask about a donation", "Something else" | _(Why people write to you; each becomes an email's subject)_ |
+
+_Note: Set both in `contactForm` in `src/lib/site.config.ts`. The emails go to `contactEmail` in the same file. Set `show: false` there for no form._
+
+---
+
+## 14. FOOTER SECTION
 
 The footer appears at the bottom of every page and contains important links and contact information.
 
@@ -471,7 +484,7 @@ _Note: The {year} will automatically update to the current year._
 
 ---
 
-## 14. METADATA & SEO (Search Engine Information)
+## 15. METADATA & SEO (Search Engine Information)
 
 This information helps your website appear correctly in search results and social media.
 

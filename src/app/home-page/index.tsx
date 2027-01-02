@@ -11,6 +11,7 @@ import TheFreeForCharityTeam from '@/components/home-page/TheFreeForCharityTeam'
 import FrequentlyAskedQuestions from '@/components/home-page/FrequentlyAskedQuestions'
 import Events from '@/components/home-page/Events'
 import CharityPrograms from '@/components/home-page/Charity-Programs'
+import ContactForm from '@/components/home-page/ContactForm'
 
 const index = () => {
   return (
@@ -27,6 +28,7 @@ const index = () => {
       <OurPrograms />
       <FrequentlyAskedQuestions />
       <TheFreeForCharityTeam />
+      <ContactForm />
     </div>
   )
 }

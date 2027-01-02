@@ -12,6 +12,7 @@ import { siteConfig } from '@/lib/site.config'
 import {
   faqSectionVisible,
   anyProgramsSectionVisible,
+  contactFormSectionVisible,
   teamSectionVisible,
 } from '@/lib/section-visibility'
 import { useScrolledPast } from '@/hooks/useScrolledPast'
@@ -37,6 +38,7 @@ const ALL_MENU_ITEMS: MenuItem[] = [
   { label: 'Donate', path: '/#donate' },
   { label: 'FAQ', path: '/#faq' },
   { label: 'Team', path: '/#team' },
+  { label: 'Contact', path: '/#contact' },
 ]
 const SCROLL_SPY_SECTIONS = ALL_MENU_ITEMS.map((item) => item.path.replace('/#', '')).filter(
   (section) => section !== 'hero'
@@ -52,7 +54,7 @@ const Header: React.FC = () => {
   const pathname = usePathname()
 
   // Drop nav entries whose section self-hides so we never link to a missing
-  // #anchor (Programs / FAQ / Team -> src/lib/section-visibility.ts; Team shows while at
+  // #anchor (Programs / FAQ / Team / Contact -> src/lib/section-visibility.ts; Team shows while at
   // least one member has a populated name, or while the team is pending — the same
   // guard the Team section uses).
   // Built directly each render so it reflects the current config; the scroll-spy
@@ -61,6 +63,7 @@ const Header: React.FC = () => {
     if (item.path === '/#programs') return anyProgramsSectionVisible()
     if (item.path === '/#faq') return faqSectionVisible()
     if (item.path === '/#team') return teamSectionVisible()
+    if (item.path === '/#contact') return contactFormSectionVisible()
     return true
   })
 

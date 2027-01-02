@@ -13,6 +13,7 @@ import { eventsSectionVisible } from '@/lib/events/visibility'
 import {
   faqSectionVisible,
   anyProgramsSectionVisible,
+  contactFormSectionVisible,
   teamSectionVisible,
 } from '@/lib/section-visibility'
 import PendingNote from '@/components/ui/PendingNote'
@@ -164,6 +165,7 @@ const Footer: React.FC = () => {
                 { name: 'Volunteer', href: '/#volunteer', pending: isPending('volunteerUrl') },
                 ...(faqSectionVisible() ? [{ name: 'FAQ', href: '/#faq' }] : []),
                 ...(teamSectionVisible() ? [{ name: 'Team', href: '/#team' }] : []),
+                ...(contactFormSectionVisible() ? [{ name: 'Contact', href: '/#contact' }] : []),
                 // FFC footer standard: every supported charity site links back
                 // to the supporting org's hub. Always rendered — keep this
                 // entry when customizing a fork.
